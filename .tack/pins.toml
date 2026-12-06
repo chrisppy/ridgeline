@@ -35,6 +35,14 @@ url     = "github:nix-community/disko"
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:chrisppy/freecad-flake"
 
+# HausPanel, a Home Assistant integration (wall, phone and security panels),
+# at its newest release. Installed as a custom component on sideling
+# (features/home-assistant/hauspanel.nix).
+[inputs.hauspanel]
+tag  = "v{version}"
+type = "fetch"
+url  = "github:alpacalabs-de/hauspanel"
+
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 
