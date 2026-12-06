@@ -4,6 +4,7 @@
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
     "freecad-flake": "github:chrisppy/freecad-flake",
+    "hauspanel": "github:alpacalabs-de/hauspanel",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
@@ -50,6 +51,21 @@
     "narHash": "sha256-JGOc62KAW8XTL+kdtQ1s/hi0YnAn8a7ya7MP5RluT2I=",
     "lastModified": 1796358772,
     "public": true
+  },
+  "hauspanel": {
+    "type": "github",
+    "owner": "alpacalabs-de",
+    "repo": "hauspanel",
+    "rev": "e26921084e71d11c1f98692ca4710f06bd60f090",
+    "narHash": "sha256-kfZhpjkxY7LIf2PBrEI0HQDt+tuEaXB79zEb8s6Auyw=",
+    "lastModified": 1796397171,
+    "archive": {
+      "hash": "sha256-PzYxhB4bxwU5JWeCkWuH4tnYilfwe1AlRPQ+E8O+Epg=",
+      "outHash": "sha256-vxR8XP/EbkWnvTfFPB2R4yQoyi9Ae7fbp+Gs6Nnw148="
+    },
+    "public": true,
+    "tag": "v1.35.1",
+    "version": "1.35.1"
   },
   "niri-nix": {
     "type": "git",
