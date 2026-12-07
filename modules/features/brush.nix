@@ -1,9 +1,10 @@
 { inputs, ... }:
 {
   # brush (github:reubeno/brush), a Bash-compatible shell in Rust, installed
-  # next to fish rather than in its place: fish stays the login shell, and
-  # `brush` starts it. It's from unstable because brush is young and moves
-  # quickly.
+  # next to fish for now: fish stays the login shell, and `brush` starts it.
+  # The plan is to move from fish to brush eventually; until then the
+  # aliases live in wrappers.fish.shellAliases and brush reads them from
+  # there. It's from unstable because brush is young and moves quickly.
   #
   # The wrapper hands brush a config file and an rc file from the store.
   # NixOS keeps its interactive bash setup in /etc/bashrc, which brush
