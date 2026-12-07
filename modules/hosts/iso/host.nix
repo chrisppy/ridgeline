@@ -14,11 +14,6 @@ in
       ...
     }:
     {
-      # Same pin as sideling: the ISO supports both ZFS and bcachefs, so it
-      # hits the same bcachefs-tools build break on 6.18.64+.
-      # TODO: drop with sideling's pin (see hosts/sideling/host.nix).
-      boot.kernelPackages = lib.mkOverride 40 inputs.nixpkgs-kernel.legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_18;
-
       environment = {
         # The checkout this ISO was built from, for offline installs:
         # `sudo disko-install --flake /etc/ridgeline#<host> --disk main /dev/...`

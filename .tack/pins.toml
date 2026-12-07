@@ -11,10 +11,6 @@ url = "github:NixOS/nixpkgs/nixos-26.11"
 [inputs.nixpkgs-unstable]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
-# TODO: drop once bcachefs-tools builds against 6.18.64+ (see hosts/sideling/host.nix)
-[inputs.nixpkgs-kernel]
-url = "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f"
-
 # Pins with tack and only exports lib, so nothing to follow.
 [inputs.twinight]
 url = "github:red-oxide/twinight"
