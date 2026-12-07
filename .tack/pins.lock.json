@@ -7,8 +7,7 @@
     "hauspanel": "github:alpacalabs-de/hauspanel",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
-    "nixpkgs-kernel": "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
     "pressbox": "github:red-oxide/pressbox",
     "rebar": "github:red-oxide/rebar",
@@ -38,9 +37,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
-    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
-    "lastModified": 1796026689,
+    "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
+    "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
+    "lastModified": 1796676218,
     "public": true
   },
   "freecad-flake": {
@@ -88,18 +87,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
-    "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
-    "lastModified": 1796497007,
-    "public": true
-  },
-  "nixpkgs-kernel": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
-    "rev": "f68407657ad294471eb4b2e65d193df26edf729f",
-    "narHash": "sha256-E+XLAfnC7+bdr4qlEgRv6cdGmiqTU5oeFNKCha7epqQ=",
-    "lastModified": 1794872590,
+    "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+    "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+    "lastModified": 1796288735,
     "public": true
   },
   "nixpkgs-unstable": {
