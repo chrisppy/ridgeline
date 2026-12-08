@@ -1,7 +1,7 @@
 name: CI
 
-# Checks the flake (formatting and lints through devfmt's treefmt, and
-# every output evaluating) and builds every host. On master, each host that
+# Checks the flake (every output evaluating, and devfmt's treefmt
+# formatting and lints) and builds every host. On master, each host that
 # builds is promoted to its own `tested-<host>` branch, which is what
 # system.autoUpgrade pulls from, so a broken pin update never reaches a
 # machine.
@@ -45,10 +45,23 @@ jobs:
           name: red-oxide
           skipPush: true
 
-      # Builds the checks (treefmt among them) and evaluates every host; the
-      # build job below builds them.
-      - name: Check
-        run: nix flake check --print-build-logs
+      # Evaluates every output, then builds the checks other than the hosts
+      # (treefmt among them). Each host is also a check
+      # (`configurations:nixos:<name>`, modules/meta/nixos.nix), but the
+      # build job below builds those in parallel, with a longer timeout for
+      # uncached packages such as FreeCAD after a nixpkgs bump.
+      - name: Evaluate
+        run: nix flake check --no-build
+
+      - name: Build checks
+        run: |
+          set -o pipefail
+          system=$(nix eval --raw --impure --expr builtins.currentSystem)
+          nix eval --json ".#checks.$system" --apply builtins.attrNames \
+            | jq -r '.[] | select(startswith("configurations:nixos:") | not)' \
+            | while read -r check; do
+                nix build --print-build-logs --no-link ".#checks.$system.\"$check\""
+              done
 
   build:
     name: build ${{ matrix.host }}
