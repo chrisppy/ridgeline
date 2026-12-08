@@ -8,7 +8,7 @@ in
     { config, unstable, ... }:
     {
       # Run unstable's module with unstable's package: they change together
-      # (3.31 moved libexec/init_db), and 26.05's module can't start it.
+      # (3.31 moved libexec/init_db), so both come from the same nixpkgs.
       disabledModules = [ "services/web-apps/mealie.nix" ];
       imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/mealie.nix" ];
 

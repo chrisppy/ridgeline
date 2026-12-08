@@ -13,8 +13,9 @@ in
     {
       # Track unstable (stable lags months behind upstream, and moving Home
       # Assistant backwards can break the schemas in .storage), running
-      # unstable's module with unstable's package: 26.05's module always
-      # writes an `http:` block, which HA 2026.11 ignores (and 2027.2 drops).
+      # unstable's module with unstable's package so the two always match
+      # (HA 2026.8 moved the `http:` settings into the UI, and the module
+      # followed).
       disabledModules = [ "services/home-automation/home-assistant.nix" ];
       imports = [
         "${inputs.nixpkgs-unstable}/nixos/modules/services/home-automation/home-assistant.nix"

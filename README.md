@@ -57,7 +57,7 @@ Inputs are pinned with [tack](https://github.com/manic-systems/tack) in
 
 ## Key inputs
 
-- [nixpkgs](https://github.com/NixOS/nixpkgs) (26.05)
+- [nixpkgs](https://github.com/NixOS/nixpkgs) (26.11)
 - [disko](https://github.com/nix-community/disko)
 - [sops-nix](https://github.com/Mic92/sops-nix)
 - [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
