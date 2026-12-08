@@ -17,6 +17,21 @@ in
       user = config.users.users.${cfg.user};
       uid = if user.uid != null then user.uid else 1000;
       gid = config.users.groups.${user.group}.gid;
+      # Library dirs that are set, as host folder -> container folder.
+      libraryMounts = lib.filter (m: m.host != null) [
+        {
+          host = cfg.moviesDir;
+          container = "/home/arm/media/completed/movies";
+        }
+        {
+          host = cfg.tvDir;
+          container = "/home/arm/media/completed/tv";
+        }
+        {
+          host = cfg.musicDir;
+          container = "/home/arm/music";
+        }
+      ];
     in
     {
       options.arm = {
@@ -44,12 +59,25 @@ in
         mediaDir = lib.mkOption {
           type = lib.types.str;
           default = "${cfg.dataDir}/media";
-          description = "Where finished movies and shows land.";
+          description = "ARM's media tree: raw rips, transcodes and completed/.";
+        };
+        # Optional homes for finished rips (e.g. an NFS share). ARM sorts
+        # completed jobs into completed/{movies,tv,unidentified}; these are
+        # mounted over the first two, so unidentified discs stay local.
+        moviesDir = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Host folder for finished movies (ARM's completed/movies).";
+        };
+        tvDir = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Host folder for finished shows (ARM's completed/tv).";
         };
         musicDir = lib.mkOption {
-          type = lib.types.str;
-          default = "${cfg.dataDir}/music";
-          description = "Where ripped CDs land.";
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Host folder for ripped CDs (ARM's /home/arm/music).";
         };
         port = lib.mkOption {
           type = lib.types.port;
@@ -80,8 +108,8 @@ in
                 "${cfg.dataDir}/logs:/home/arm/logs"
                 "${cfg.dataDir}/config:/etc/arm/config"
                 "${cfg.mediaDir}:/home/arm/media"
-                "${cfg.musicDir}:/home/arm/music"
-              ];
+              ]
+              ++ map (m: "${m.host}:${m.container}") libraryMounts;
               # Upstream's start_arm_container.sh runs privileged: ARM runs its
               # own udev rule to notice disc inserts and needs raw SCSI access.
               # /dev/dri gives HandBrake QuickSync on the Arc GPU.
@@ -94,6 +122,11 @@ in
           };
         };
 
+        # Wait for the library folders' filesystems (NFS automounts included);
+        # without them ARM would rip into empty mountpoints on the local disk.
+        systemd.services.podman-arm.unitConfig.RequiresMountsFor = map (m: m.host) libraryMounts;
+
+        # Only ARM's local folders; library dirs belong to whoever serves them.
         systemd.tmpfiles.settings.arm =
           lib.genAttrs
             [
@@ -101,7 +134,7 @@ in
               "${cfg.dataDir}/logs"
               "${cfg.dataDir}/config"
               cfg.mediaDir
-              cfg.musicDir
+              "${cfg.mediaDir}/completed"
             ]
             (_: {
               d = {
