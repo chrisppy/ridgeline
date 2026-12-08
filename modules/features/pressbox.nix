@@ -116,6 +116,11 @@ in
                   fullText = true;
                   tags = [ "linux" ];
                 };
+                "Coder-Radio" = {
+                  url = "https://coder.show/rss";
+                  fullText = true;
+                  tags = [ "software" ];
+                };
               };
             };
           };
