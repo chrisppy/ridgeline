@@ -16,12 +16,27 @@ after an Appalachian ridge, and this repo is the line that runs through them.
 `just iso` (or `nix build .#iso`) builds a minimal installer at `result/iso/`.
 It boots into my user with base's shell, ssh key, nix settings and caches, plus
 ZFS, bcachefs, disko, nixos-facter and tack, and carries this checkout at
-`/etc/ridgeline`. To set up a host from it:
+`/etc/ridgeline`.
+
+To reinstall a host, boot the ISO and run:
 
 ```sh
-sudo nixos-facter -o facter.json  # hardware report for modules/hosts/<host>/facter.json
-sudo disko-install --flake /etc/ridgeline#<host> --disk main /dev/<disk>
+sudo ridgeline-install --key /path/to/keys.txt blueridge
 ```
+
+It shows the disks in the host's disko layout and wipes them once you type the
+host's name, then runs `nixos-install`, copies the sops age key to
+`~/.config/sops/age/keys.txt` (without it the secrets don't decrypt) and clones
+this repo into `~/code/ridgeline`. With no arguments it asks for the host and
+the key.
+
+A new machine needs its host first:
+
+1. On the ISO, `sudo nixos-facter -o facter.json` writes the hardware report.
+1. Add `modules/hosts/<name>/` (`host.nix`, `imports.nix`, `disks.nix` with a
+   disko layout, `facter.json`), and its age key to `.sops.yaml`; commit and
+   push.
+1. Install with `RIDGELINE_FLAKE=github:chrisppy/ridgeline sudo -E ridgeline-install <name>`, or rebuild the ISO so it carries the new host.
 
 ## Structure
 
