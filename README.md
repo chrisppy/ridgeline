@@ -21,7 +21,7 @@ ZFS, bcachefs, disko, nixos-facter and tack, and carries this checkout at
 To reinstall a host, boot the ISO and run:
 
 ```sh
-sudo ridgeline-install --key /path/to/keys.txt blueridge
+sudo ridgeline-install --key /path/to/keys.txt smoky
 ```
 
 It shows the disks in the host's disko layout and wipes them once you type the

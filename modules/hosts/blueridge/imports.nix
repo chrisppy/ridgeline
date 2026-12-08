@@ -3,7 +3,6 @@
   configurations.nixos.blueridge.module = {
     imports = with config.flake.modules.nixos; [
       autoupgrade
-      bcachefs
       caddy
       design
       greetd
