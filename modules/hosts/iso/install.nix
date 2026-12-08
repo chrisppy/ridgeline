@@ -144,7 +144,7 @@ in
             echo "$host is installed. Remove the ISO and reboot."
             if [[ -z $key ]]; then
               echo "Without the age key its secrets won't decrypt: put keys.txt in"
-              echo "~/.config/sops/age/ and run \`just switch\`."
+              echo "/home/$user/.config/sops/age/ and run \`just switch\`."
             fi
           '';
         })
