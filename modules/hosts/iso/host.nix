@@ -15,8 +15,8 @@ in
     }:
     {
       environment = {
-        # The checkout this ISO was built from, for offline installs:
-        # `sudo disko-install --flake /etc/ridgeline#<host> --disk main /dev/...`
+        # The checkout this ISO was built from, which ridgeline-install
+        # (install.nix) installs from.
         etc.ridgeline.source = inputs.self;
         systemPackages = [
           # disko and disko-install, matching the disko module in base
