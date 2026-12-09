@@ -1,7 +1,6 @@
-# ARM rips on blueridge (it has the drive). Video rips are encoded to AV1
-# on the B580 by arm-av1, which then moves them into sideling's Jellyfin
-# library over NFS; CDs go straight there. Raw rips and unidentified discs
-# stay local under /var/lib/arm.
+# ARM rips on blueridge (it has the drive) and drops finished rips straight
+# into sideling's Jellyfin library over NFS. Raw rips, transcodes and
+# unidentified discs stay local under /var/lib/arm.
 _: {
   configurations.nixos.blueridge.module =
     let
@@ -25,12 +24,9 @@ _: {
       }) mounts;
 
       arm = {
+        moviesDir = "/mnt/sideling/media/Movies";
+        tvDir = "/mnt/sideling/media/TV Shows";
         musicDir = "/mnt/sideling/music";
-        av1 = {
-          device = "/dev/dri/by-path/pci-0000:2d:00.0-render"; # B580
-          moviesDir = "/mnt/sideling/media/Movies";
-          tvDir = "/mnt/sideling/media/TV Shows";
-        };
       };
     };
 }
