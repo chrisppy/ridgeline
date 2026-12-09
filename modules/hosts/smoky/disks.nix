@@ -1,6 +1,11 @@
 _: {
   configurations.nixos.smoky.module = {
-    bcachefs.fileSystems = [ "/persist" ];
+    # One filesystem, so scrub it once rather than once per subvolume mount.
+    services.btrfs.autoScrub = {
+      enable = true;
+      fileSystems = [ "/persist" ];
+    };
+
     disko.devices = {
       disk.main = {
         device = "/dev/sda";
@@ -30,21 +35,36 @@ _: {
             root = {
               size = "100%";
               content = {
-                type = "bcachefs";
-                filesystem = "smoky";
+                type = "btrfs";
+                extraArgs = [
+                  "-f"
+                  "-L"
+                  "smoky"
+                ];
+                subvolumes =
+                  let
+                    mountOptions = [
+                      "compress=zstd"
+                      "noatime"
+                    ];
+                  in
+                  {
+                    "@nix" = {
+                      mountpoint = "/nix";
+                      inherit mountOptions;
+                    };
+                    "@persist" = {
+                      mountpoint = "/persist";
+                      inherit mountOptions;
+                    };
+                    "@home" = {
+                      mountpoint = "/home";
+                      inherit mountOptions;
+                    };
+                  };
               };
             };
           };
-        };
-      };
-
-      bcachefs_filesystems.smoky = {
-        type = "bcachefs_filesystem";
-        extraFormatArgs = [ "--compression=zstd" ];
-        subvolumes = {
-          "@nix".mountpoint = "/nix";
-          "@persist".mountpoint = "/persist";
-          "@home".mountpoint = "/home";
         };
       };
 
