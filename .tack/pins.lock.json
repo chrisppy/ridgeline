@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "arm-flake": "github:chrisppy/arm-flake",
     "birdland": "github:red-oxide/birdland",
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
@@ -14,6 +15,15 @@
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
     "twinight": "github:red-oxide/twinight"
+  },
+  "arm-flake": {
+    "type": "github",
+    "owner": "chrisppy",
+    "repo": "arm-flake",
+    "rev": "002e28e6f2b44ffd7d1c337ec347f18f373dc1f8",
+    "narHash": "sha256-VohZ0ssz5GezXVBZd35uJly8ZVAz7m35u0Xn0rGyLmw=",
+    "lastModified": 1796841788,
+    "public": true
   },
   "birdland": {
     "type": "github",
