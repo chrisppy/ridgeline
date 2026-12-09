@@ -27,6 +27,11 @@ url     = "github:red-oxide/devfmt"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/disko"
 
+# Automatic Ripping Machine, natively (blueridge).
+[inputs.arm-flake]
+follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
+url     = "github:chrisppy/arm-flake"
+
 [inputs.freecad-flake]
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:chrisppy/freecad-flake"

@@ -10,7 +10,7 @@ _: {
       };
     in
     {
-      # Automount so blueridge boots (and ARM waits) even if sideling is down.
+      # Automount so blueridge boots even if sideling is down.
       fileSystems = builtins.mapAttrs (_: device: {
         inherit device;
         fsType = "nfs";
@@ -23,9 +23,13 @@ _: {
         ];
       }) mounts;
 
-      arm = {
-        moviesDir = "/mnt/sideling/media/Movies";
-        tvDir = "/mnt/sideling/media/TV Shows";
+      services.arm = {
+        # ARM files finished jobs under completed/{movies,tv}; those become
+        # symlinks into the library.
+        completedDirs = {
+          movies = "/mnt/sideling/media/Movies";
+          tv = "/mnt/sideling/media/TV Shows";
+        };
         musicDir = "/mnt/sideling/music";
       };
     };
