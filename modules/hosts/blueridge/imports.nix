@@ -3,6 +3,7 @@
   configurations.nixos.blueridge.module = {
     imports = with config.flake.modules.nixos; [
       arm
+      arm-av1
       autoupgrade
       caddy
       design
