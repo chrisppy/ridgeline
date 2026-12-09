@@ -12,7 +12,7 @@ _: {
       ...
     }:
     let
-      arm = config.arm;
+      inherit (config) arm;
       cfg = config.arm.av1;
 
       encode = pkgs.writeShellApplication {
