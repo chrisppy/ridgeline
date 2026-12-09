@@ -13,6 +13,7 @@
       niri
       ntfy-alerts
       plymouth
+      preservation
       protonmail
       uefi
       zswap

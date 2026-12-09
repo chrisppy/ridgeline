@@ -48,6 +48,10 @@ url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
 
+# Ephemeral roots: binds and symlinks state back from /persist.
+[inputs.preservation]
+url = "github:nix-community/preservation"
+
 [inputs.pressbox]
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:red-oxide/pressbox"
