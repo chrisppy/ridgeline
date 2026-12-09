@@ -11,9 +11,6 @@ in
     {
       imports = [ inputs.preservation.nixosModules.default ];
 
-      # preservation sets up its early mounts in the systemd initrd
-      boot.initrd.systemd.enable = true;
-
       fileSystems = {
         "/persist".neededForBoot = true;
         # sops' age key lives in $HOME and is needed during activation
