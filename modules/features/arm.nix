@@ -139,7 +139,7 @@ in
             (_: {
               d = {
                 inherit (cfg) user;
-                group = user.group;
+                inherit (user) group;
                 mode = "0755";
               };
             });
