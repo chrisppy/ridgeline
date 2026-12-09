@@ -122,9 +122,21 @@ in
           };
         };
 
-        # Wait for the library folders' filesystems (NFS automounts included);
-        # without them ARM would rip into empty mountpoints on the local disk.
-        systemd.services.podman-arm.unitConfig.RequiresMountsFor = map (m: m.host) libraryMounts;
+        # Order after the library folders' filesystems, but only want them:
+        # a hard Requires= on an NFS mount that fails at boot (Tailscale not
+        # up yet) fails ARM for good, with no retry. If a share is missing,
+        # podman can't bind its folder, the start fails and Restart= tries
+        # again until the share is back.
+        systemd.services.podman-arm = {
+          unitConfig = {
+            WantsMountsFor = map (m: m.host) libraryMounts;
+            StartLimitIntervalSec = 0;
+          };
+          serviceConfig = {
+            Restart = lib.mkDefault "always";
+            RestartSec = "30s";
+          };
+        };
 
         # Only ARM's local folders; library dirs belong to whoever serves them.
         systemd.tmpfiles.settings.arm =
