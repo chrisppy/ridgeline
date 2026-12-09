@@ -9,9 +9,28 @@ let
 in
 {
   flake.modules.nixos.arm =
-    { unstable, ... }:
+    { config, unstable, ... }:
     {
       imports = [ inputs.arm-flake.nixosModules.default ];
+
+      # API and MakeMKV keys, merged into arm.yaml at start (root reads the
+      # rendered file; it never enters the store).
+      sops = {
+        secrets = {
+          arm_omdb_api_key = { };
+          arm_makemkv_key = { };
+        };
+        templates."arm-secrets.yaml" = {
+          restartUnits = [
+            "arm-setup.service"
+            "arm-ui.service"
+          ];
+          content = ''
+            OMDB_API_KEY: "${config.sops.placeholder.arm_omdb_api_key}"
+            MAKEMKV_PERMA_KEY: "${config.sops.placeholder.arm_makemkv_key}"
+          '';
+        };
+      };
 
       services.arm = {
         enable = true;
@@ -22,6 +41,7 @@ in
         # MakeMKV deletes old releases from its server; unstable tracks the
         # current one (see the media feature).
         makemkvPackage = unstable.makemkv;
+        secretsFile = config.sops.templates."arm-secrets.yaml".path;
         settings = {
           METADATA_PROVIDER = "omdb";
           # 10-bit AV1 on the GPU (QSV); lower -q is better and bigger.
