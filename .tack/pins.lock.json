@@ -20,9 +20,9 @@
     "type": "github",
     "owner": "chrisppy",
     "repo": "arm-flake",
-    "rev": "002e28e6f2b44ffd7d1c337ec347f18f373dc1f8",
-    "narHash": "sha256-VohZ0ssz5GezXVBZd35uJly8ZVAz7m35u0Xn0rGyLmw=",
-    "lastModified": 1796841788,
+    "rev": "f7358d8593943b6ad7806f3e2ec6187269e41eda",
+    "narHash": "sha256-WRT7gf1Izs5trRsdu8ERfcaRITgkXOCrBnTVhT1/qIk=",
+    "lastModified": 1796844939,
     "public": true
   },
   "birdland": {
