@@ -1,6 +1,7 @@
-# ARM rips on blueridge (it has the drive) and drops finished rips straight
-# into sideling's Jellyfin library over NFS. Raw rips, transcodes and
-# unidentified discs stay local under /var/lib/arm.
+# ARM rips on blueridge (it has the drive) and drops finished movies straight
+# into sideling's Jellyfin library over NFS; TV goes to sideling's Rips/TV for
+# Sonarr to number and file. Raw rips, transcodes and unidentified discs stay
+# local under /var/lib/arm.
 _: {
   configurations.nixos.blueridge.module =
     let
@@ -28,7 +29,8 @@ _: {
         # symlinks into the library.
         completedDirs = {
           movies = "/mnt/sideling/media/Movies";
-          tv = "/mnt/sideling/media/TV Shows";
+          # Staging for Sonarr's manual import (episodes need numbering).
+          tv = "/mnt/sideling/media/Rips/TV";
         };
         musicDir = "/mnt/sideling/music";
       };

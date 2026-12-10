@@ -8,6 +8,7 @@
     "hauspanel": "github:alpacalabs-de/hauspanel",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
+    "nixarr": "github:rasmus-kirk/nixarr",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
     "pressbox": "github:red-oxide/pressbox",
@@ -91,6 +92,15 @@
     "rev": "04fdf55b4aaadff729e506ad4ead2809afb6ab96",
     "narHash": "sha256-0prVQM1fEStnxrBCAERG3LbcqnL9bqAspq660bJvx48=",
     "lastModified": 1796728926,
+    "public": true
+  },
+  "nixarr": {
+    "type": "github",
+    "owner": "rasmus-kirk",
+    "repo": "nixarr",
+    "rev": "8bbadb5c4ccb3e06ce58b8517997c7633db7a51d",
+    "narHash": "sha256-EYipnmyn3N5VxWUHv4S+xIUsPpXIcX2vTW5LyhNEUhc=",
+    "lastModified": 1795431942,
     "public": true
   },
   "nixpkgs": {

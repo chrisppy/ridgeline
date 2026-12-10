@@ -69,6 +69,11 @@ url     = "github:red-oxide/rebar"
 tag = "v{version}"
 url = "github:manic-systems/tack"
 
+# Sonarr, Radarr, Prowlarr and Transmission (behind ProtonVPN) on sideling.
+[inputs.nixarr]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:rasmus-kirk/nixarr"
+
 [inputs.sops-nix]
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:Mic92/sops-nix"

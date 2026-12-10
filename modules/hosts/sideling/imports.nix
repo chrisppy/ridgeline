@@ -16,6 +16,7 @@
       home-assistant
       jellyfin
       mealie
+      nixarr
       ntfy
       ntfy-alerts
       pressbox

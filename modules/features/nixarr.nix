@@ -1,0 +1,118 @@
+# Sonarr, Radarr and Prowlarr, with Transmission confined to a ProtonVPN
+# WireGuard tunnel, via nixarr. Web UIs over Tailscale only (tailscale0 is a
+# trusted interface): sideling:8989 Sonarr, :7878 Radarr, :9696 Prowlarr,
+# :9091 Transmission.
+#
+# The library stays /stillhouse/data/media/{Movies,TV Shows} (Jellyfin's);
+# nixarr's own media dir only holds downloads. Set those two as root folders
+# in Sonarr and Radarr. ARM's TV rips land in Rips/TV for Sonarr's manual
+# import.
+{ config, inputs, ... }:
+let
+  owner = config.flake.meta.owner.username;
+  library = "/stillhouse/data/media";
+  # ProtonVPN's WireGuard gateway, which answers NAT-PMP.
+  protonGateway = "10.2.0.1";
+in
+{
+  flake.modules.nixos.nixarr =
+    { config, pkgs, ... }:
+    {
+      imports = [ inputs.nixarr.nixosModules.default ];
+
+      # The wg-quick config from ProtonVPN (WireGuard, a P2P server, with
+      # "NAT-PMP (Port Forwarding)" on), whole, as one sops value.
+      sops.secrets.protonvpn-wg-conf = { };
+
+      nixarr = {
+        enable = true;
+        mediaDir = "/stillhouse/data/nixarr";
+        stateDir = "/var/lib/nixarr";
+        # Owner in the media group, so the library stays theirs to edit.
+        mediaUsers = [ owner ];
+
+        vpn = {
+          enable = true;
+          wgConf = config.sops.secrets.protonvpn-wg-conf.path;
+          # Reach the VPN-confined Transmission from the tailnet.
+          accessibleFrom = [ "100.64.0.0/10" ];
+        };
+
+        transmission = {
+          enable = true;
+          vpn.enable = true;
+          # Placeholder: protonvpn-port-forward sets the real one.
+          peerPort = 51413;
+          extraAllowedIps = [ "100.*" ];
+          # Transmission answers only Host names it knows.
+          extraSettings.rpc-host-whitelist = "sideling,sideling.*";
+        };
+
+        sonarr = {
+          enable = true;
+          settings-sync.transmission.enable = true;
+        };
+        radarr = {
+          enable = true;
+          settings-sync.transmission.enable = true;
+        };
+        prowlarr = {
+          enable = true;
+          # Sonarr and Radarr as Prowlarr apps, so indexers flow to both.
+          settings-sync.enable-nixarr-apps = true;
+        };
+      };
+
+      # ProtonVPN forwards a port per session, and only while asked every
+      # minute over NAT-PMP. Keep it mapped and Transmission's peer port in
+      # step, from inside the VPN namespace.
+      systemd.services.protonvpn-port-forward = {
+        description = "Keep ProtonVPN's forwarded port and Transmission's peer port in step";
+        after = [ "transmission.service" ];
+        bindsTo = [ "transmission.service" ];
+        wantedBy = [ "transmission.service" ];
+        vpnConfinement = {
+          enable = true;
+          vpnNamespace = "wg";
+        };
+        path = [
+          pkgs.libnatpmp
+          pkgs.transmission_4
+          pkgs.gnugrep
+          pkgs.coreutils
+        ];
+        script = ''
+          last=""
+          while true; do
+            natpmpc -a 1 0 udp 60 -g ${protonGateway} >/dev/null
+            port=$(natpmpc -a 1 0 tcp 60 -g ${protonGateway} \
+              | grep -oP 'Mapped public port \K[0-9]+' | tail -1)
+            if [ -z "$port" ]; then
+              echo "NAT-PMP gave no port; is port forwarding on in the WireGuard config?" >&2
+              exit 1
+            fi
+            if [ "$port" != "$last" ]; then
+              transmission-remote 192.168.15.1:${toString config.nixarr.transmission.uiPort} --port "$port"
+              echo "forwarded port: $port"
+              last=$port
+            fi
+            sleep 45
+          done
+        '';
+        serviceConfig = {
+          Restart = "always";
+          RestartSec = 15;
+        };
+      };
+
+      # Sonarr and Radarr (media group) rename and file into the library,
+      # alongside the owner and ARM. Existing contents need a one-time
+      # chgrp/chmod; these keep the tops right.
+      systemd.tmpfiles.rules = [
+        "z '${library}/Movies'   2775 ${owner} media - -"
+        "z '${library}/TV Shows' 2775 ${owner} media - -"
+        "d '${library}/Rips'     2775 ${owner} media - -"
+        "d '${library}/Rips/TV'  2775 ${owner} media - -"
+      ];
+    };
+}
