@@ -12,7 +12,7 @@ in
 
     modules = {
       nixos.base =
-        { config, ... }:
+        { config, lib, ... }:
         {
           # Passwords are declarative: /etc/shadow comes from here on every
           # switch, so `passwd` can't drift from the config. The hash is a
@@ -23,7 +23,12 @@ in
 
           users.users.${owner.username} = {
             isNormalUser = true;
-            hashedPasswordFile = config.sops.secrets.user_password_hash.path;
+            # mkIf, because the module system looks at a definition even when
+            # an override wins: the ISO drops the secret, and a bare
+            # `.path` would fail to evaluate there.
+            hashedPasswordFile = lib.mkIf (
+              config.sops.secrets ? user_password_hash
+            ) config.sops.secrets.user_password_hash.path;
             extraGroups = [
               "input"
               "networkmanager"
