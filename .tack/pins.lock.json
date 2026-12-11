@@ -10,6 +10,7 @@
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
+    "preservation": "github:nix-community/preservation",
     "pressbox": "github:red-oxide/pressbox",
     "rebar": "github:red-oxide/rebar",
     "sops-nix": "github:Mic92/sops-nix",
@@ -109,6 +110,15 @@
     "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
     "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
     "lastModified": 1796541329,
+    "public": true
+  },
+  "preservation": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "preservation",
+    "rev": "00be7f7dd1a11ae0605386f2272288de7cf33abe",
+    "narHash": "sha256-s/A2rSO2Ndf8Y5yiouesnI/3Zkn9pmVGF2NxFxOUvx8=",
+    "lastModified": 1792953443,
     "public": true
   },
   "pressbox": {
