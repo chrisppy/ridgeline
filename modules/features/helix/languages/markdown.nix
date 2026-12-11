@@ -7,7 +7,7 @@ _: {
       {
         # Only hx needs these: on its PATH alone.
         programs.rebar.extraPackages = with pkgs; [
-          ltex-ls
+          ltex-ls-plus
           marksman
         ];
 
@@ -17,7 +17,7 @@ _: {
               name = "markdown";
               language-servers = [
                 "marksman"
-                "ltex-ls"
+                "ltex-ls-plus"
               ];
               auto-format = true;
             }
@@ -28,8 +28,10 @@ _: {
               command = lib.getExe pkgs.marksman;
               args = [ "server" ];
             };
-            ltex-ls = {
-              command = lib.getExe pkgs.ltex-ls;
+            # ltex-ls was archived upstream; ltex-ls-plus is its maintained
+            # fork. Its mainProgram is ltex-cli-plus, so name the server.
+            ltex-ls-plus = {
+              command = lib.getExe' pkgs.ltex-ls-plus "ltex-ls-plus";
             };
           };
         };

@@ -1,13 +1,10 @@
-{ inputs, config, ... }:
+{ config, ... }:
 let
   inherit (config.flake.lib) mkVHost;
 in
 {
   flake.modules.nixos.audiobookshelf =
-    { config, pkgs, ... }:
-    let
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-    in
+    { config, unstable, ... }:
     {
       services = {
         audiobookshelf = {

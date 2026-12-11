@@ -3,7 +3,7 @@ let
   inherit (config.flake.meta.owner) email name;
 in
 {
-  # A wrapped git with its gitconfig in the store, colored from base24-themes.
+  # A wrapped git with its gitconfig in the store, colored from twinight.
   # GIT_CONFIG_GLOBAL points everything else that reads git's config (Helix's
   # gitoxide, libgit2 tools) at the same file.
   flake.modules.nixos.pc =
@@ -16,7 +16,7 @@ in
 
       wrappers.git = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.git ];
+        imports = [ inputs.twinight.wrapperModules.git ];
         base24 = { inherit (config.base24) theme; };
         settings = {
           user = { inherit email name; };

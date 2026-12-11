@@ -6,12 +6,15 @@ _: {
     let
       yaml = pkgs.formats.yaml { };
 
-      dashboard = name: args: config: {
-        mode = "yaml";
-        filename = "${yaml.generate "${name}.yaml" config}";
-        require_admin = false;
-        show_in_sidebar = true;
-      } // args;
+      dashboard =
+        name: args: config:
+        {
+          mode = "yaml";
+          filename = "${yaml.generate "${name}.yaml" config}";
+          require_admin = false;
+          show_in_sidebar = true;
+        }
+        // args;
 
       heading = heading: {
         type = "heading";

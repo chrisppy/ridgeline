@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  # A wrapped mpv, colored from base24-themes. pressbox plays podcasts with it
+  # A wrapped mpv, colored from twinight. pressbox plays podcasts with it
   # (modules/features/pressbox.nix).
   flake.modules.nixos.pc =
     { config, ... }:
@@ -9,7 +9,7 @@
 
       wrappers.mpv = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.mpv ];
+        imports = [ inputs.twinight.wrapperModules.mpv ];
         base24 = { inherit (config.base24) theme; };
       };
     };

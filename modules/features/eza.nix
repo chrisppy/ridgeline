@@ -9,7 +9,7 @@
 
       wrappers.eza = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.eza ];
+        imports = [ inputs.twinight.wrapperModules.eza ];
         base24 = { inherit (config.base24) theme; };
       };
 

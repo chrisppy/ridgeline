@@ -13,7 +13,7 @@
 
       wrappers.bat = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.bat ];
+        imports = [ inputs.twinight.wrapperModules.bat ];
         base24 = { inherit (config.base24) theme; };
       };
 
@@ -24,7 +24,7 @@
           prettybat
         ];
         variables = {
-          BAT_CONFIG_DIR = bat.BAT_CONFIG_DIR;
+          inherit (bat) BAT_CONFIG_DIR;
           BAT_CACHE_PATH = "${bat}/bat-cache";
           MANPAGER = "sh -c 'col --no-backspaces --spaces | bat --language man'";
           MANROFFOPT = "-c";

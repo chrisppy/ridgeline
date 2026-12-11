@@ -1,13 +1,10 @@
-{ config, inputs, ... }:
+{ config, ... }:
 let
   inherit (config.flake.lib) mkVHost;
 in
 {
   flake.modules.nixos.jellyfin =
-    { pkgs, ... }:
-    let
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-    in
+    { unstable, ... }:
     {
       # VA-API/QSV/OpenCL drivers come from the intel-arc module. sideling's
       # A310 (DG2) runs on i915; xe support for DG2 still needs force_probe.

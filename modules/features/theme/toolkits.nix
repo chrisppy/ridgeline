@@ -1,9 +1,9 @@
-# GTK and Qt apps are colored by base24-themes (nixosModules.toolkits), with
+# GTK and Qt apps are colored by twinight (nixosModules.toolkits), with
 # the icon theme, fonts and cursor from ridgeline.theme.
 { inputs, ... }:
 {
   flake.modules.nixos = {
-    # base24-themes writes the GTK settings to dconf, which GTK reads on
+    # twinight writes the GTK settings to dconf, which GTK reads on
     # Wayland.
     base.programs.dconf.enable = true;
 
@@ -17,7 +17,7 @@
         };
       in
       {
-        imports = [ inputs.base24-themes.nixosModules.toolkits ];
+        imports = [ inputs.twinight.nixosModules.toolkits ];
 
         base24 = {
           gtk.enable = true;

@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  # A wrapped macchina, colored from base24-themes. macchina finds themes only
+  # A wrapped macchina, colored from twinight. macchina finds themes only
   # in $XDG_CONFIG_HOME/macchina/themes, so the wrapper points XDG_CONFIG_HOME
   # at a store dir holding its config and theme; it starts nothing else, so
   # nothing else sees that.
@@ -8,7 +8,7 @@
     { config, pkgs, ... }:
     let
       toml = pkgs.formats.toml { };
-      base24 = inputs.base24-themes.lib.base24;
+      base24 = inputs.twinight.lib.base24;
       configHome = pkgs.linkFarm "macchina-config" {
         "macchina/macchina.toml" = toml.generate "macchina.toml" {
           theme = "base24";

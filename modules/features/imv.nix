@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  # A wrapped imv, colored from base24-themes.
+  # A wrapped imv, colored from twinight.
   flake.modules.nixos.pc =
     { config, ... }:
     {
@@ -8,7 +8,7 @@
 
       wrappers.imv = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.imv ];
+        imports = [ inputs.twinight.wrapperModules.imv ];
         base24 = { inherit (config.base24) theme; };
       };
     };

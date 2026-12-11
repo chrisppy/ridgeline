@@ -1,19 +1,14 @@
 { inputs, ... }:
 
 let
-  base24 = inputs.base24-themes.lib.base24;
+  base24 = inputs.twinight.lib.base24;
 in
 {
-  # The theme: base24-themes' colors, plus the fonts, cursor, icons and
+  # The theme: twinight's colors, plus the fonts, cursor, icons and
   # opacity the other features read from ridgeline.theme (set in the files
   # next to this one).
   flake.modules.nixos.base =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, lib, ... }:
     let
       cfg = config.ridgeline.theme;
       inherit (lib) mkOption types;
@@ -33,7 +28,7 @@ in
       c = base24.getColors base24.themes.${config.base24.theme};
     in
     {
-      imports = with inputs.base24-themes.nixosModules; [
+      imports = with inputs.twinight.nixosModules; [
         default
         gtksourceview
         nixos-icons
@@ -57,7 +52,7 @@ in
 
       config = {
         # The one place the theme is named: every feature colored by
-        # base24-themes reads it.
+        # twinight reads it.
         base24 = {
           theme = "birdland";
           # The `base24` style scheme for GtkSourceView editors, and the NixOS

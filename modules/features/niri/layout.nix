@@ -1,5 +1,14 @@
 _: {
   flake.modules.nixos.niri = {
+    # Workspaces 1-9 exist from login, so Mod+1..9 always land on a real
+    # one; niri still adds an empty one after them as they fill.
+    wrappers.niri.settings.workspaces = builtins.listToAttrs (
+      map (n: {
+        name = toString n;
+        value = _: { };
+      }) (builtins.genList (i: i + 1) 9)
+    );
+
     wrappers.niri.settings.layout = {
       gaps = 10;
       center-focused-column = "on-overflow";

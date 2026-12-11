@@ -9,7 +9,7 @@
 
       wrappers.yazi = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.yazi ];
+        imports = [ inputs.twinight.wrapperModules.yazi ];
         base24 = { inherit (config.base24) theme; };
         plugins = {
           inherit (pkgs.yaziPlugins) git;

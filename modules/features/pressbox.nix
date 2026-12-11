@@ -18,6 +18,11 @@ in
             ${username} = {
               admin = true;
               feeds = {
+                # Tags are topics (baseball, nix, rust, linux, homelab, cad,
+                # dev) plus `podcast`, to filter audio apart from reading.
+                # fullText fetches each item's page, for feeds that only carry
+                # a summary: podcasts carry their show notes, and Chris and
+                # red-oxide publish whole posts, so they go without.
                 "Baltimore-Orioles" = {
                   url = "https://www.mlb.com/orioles/feeds/news/rss.xml";
                   fullText = true;
@@ -25,11 +30,10 @@ in
                 };
                 "Chris" = {
                   url = "https://chris.palmerlife.online/atom.xml";
-                  fullText = true;
                   tags = [
+                    "dev"
                     "nix"
                     "rust"
-                    "software"
                   ];
                 };
                 "Frederick-Keys" = {
@@ -40,35 +44,34 @@ in
                 "FreeCAD" = {
                   url = "https://blog.freecad.org/feed/";
                   fullText = true;
-                  tags = [ "software" ];
+                  tags = [ "cad" ];
                 };
                 "HomeAssistant" = {
                   url = "https://www.home-assistant.io/atom.xml";
                   fullText = true;
-                  tags = [ "software" ];
+                  tags = [ "homelab" ];
                 };
                 "Jellyfin" = {
                   url = "https://jellyfin.org/posts/atom.xml";
                   fullText = true;
-                  tags = [ "software" ];
+                  tags = [ "homelab" ];
                 };
                 "NixOS" = {
                   url = "https://nixos.org/blog/announcements-rss.xml";
                   fullText = true;
                   tags = [ "nix" ];
                 };
-                "nrxdp" = {
+                "nrdxp" = {
                   url = "https://nrd.sh/feed.xml";
                   fullText = true;
                   tags = [ "nix" ];
                 };
                 "red-oxide" = {
                   url = "https://red-oxide.org/atom.xml";
-                  fullText = true;
                   tags = [
+                    "dev"
                     "nix"
                     "rust"
-                    "software"
                   ];
                 };
                 "Rustlang" = {
@@ -79,7 +82,7 @@ in
                 "Tailscale" = {
                   url = "https://tailscale.com/blog/index.xml";
                   fullText = true;
-                  tags = [ "software" ];
+                  tags = [ "homelab" ];
                 };
                 "This-Week-in-Ekala" = {
                   url = "https://ekala-project.github.io/twie/atom.xml";
@@ -94,27 +97,39 @@ in
                 "Yorik" = {
                   url = "https://www.uncreated.net/yorik/?feed";
                   fullText = true;
-                  tags = [ "software" ];
+                  tags = [ "cad" ];
                 };
                 "Linux-Unplugged" = {
                   url = "https://feeds.jupiterbroadcasting.com/lup";
-                  fullText = true;
-                  tags = [ "linux" ];
+                  tags = [
+                    "linux"
+                    "podcast"
+                  ];
                 };
                 "The-Launch" = {
                   url = "https://serve.podhome.fm/rss/04b078f9-b3e8-4363-a576-98e668231306";
-                  fullText = true;
-                  tags = [ "linux" ];
+                  tags = [
+                    "linux"
+                    "podcast"
+                  ];
                 };
                 "This-Week-in-Bitcoin" = {
                   url = "https://feeds.fountain.fm/40huHEEF6JMPGYctMuUI";
-                  fullText = true;
-                  tags = [ "finance" ];
+                  tags = [ "podcast" ];
                 };
                 "Jupiter-Extras" = {
                   url = "https://feeds.fireside.fm/extras/rss";
-                  fullText = true;
-                  tags = [ "linux" ];
+                  tags = [
+                    "linux"
+                    "podcast"
+                  ];
+                };
+                "Coder-Radio" = {
+                  url = "https://coder.show/rss";
+                  tags = [
+                    "dev"
+                    "podcast"
+                  ];
                 };
               };
             };
