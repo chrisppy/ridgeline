@@ -12,6 +12,7 @@
       media
       niri
       ntfy-alerts
+      obs-studio
       plymouth
       protonmail
       uefi
