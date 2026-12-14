@@ -9,7 +9,7 @@ _: {
         operation = "switch";
         dates = lib.mkDefault "07:00";
         randomizedDelaySec = "30min";
-        allowReboot = false;
+        allowReboot = lib.mkDefault false;
         flags = [ "--refresh" ];
       };
     };
