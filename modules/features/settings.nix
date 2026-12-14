@@ -5,6 +5,9 @@ _: {
     nix = {
       settings = {
         auto-optimise-store = true;
+        # 256 MiB instead of 64: big downloads (FreeCAD, a kernel) filled the
+        # default and stalled with "download buffer is full".
+        download-buffer-size = 256 * 1024 * 1024;
         experimental-features = [
           "nix-command"
           "flakes"
