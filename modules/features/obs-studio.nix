@@ -25,5 +25,29 @@ _: {
           obs-source-record
         ];
       };
+
+      # Hotkeys through niri, which has no GlobalShortcuts portal for OBS's
+      # own: obs-cmd talks to OBS's websocket server on localhost:4455. Turn
+      # it on once in OBS (Tools > WebSocket Server Settings) with
+      # authentication off; the firewall keeps 4455 off the network.
+      # (Needs the niri module, like every host that has a desktop.)
+      environment.systemPackages = [ pkgs.obs-cmd ];
+      wrappers.niri.settings.binds = {
+        "Mod+Alt+R".spawn = [
+          "obs-cmd"
+          "recording"
+          "toggle"
+        ];
+        "Mod+Alt+P".spawn = [
+          "obs-cmd"
+          "recording"
+          "toggle-pause"
+        ];
+        "Mod+Alt+V".spawn = [
+          "obs-cmd"
+          "virtual-camera"
+          "toggle"
+        ];
+      };
     };
 }
