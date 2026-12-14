@@ -32,6 +32,11 @@ in
         };
       };
 
+      # The web UI, on the tailnet only.
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+        config.services.arm.settings.WEBSERVER_PORT
+      ];
+
       services.arm = {
         enable = true;
         # As the owner, so rips written over NFS to sideling carry the same
