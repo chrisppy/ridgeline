@@ -22,9 +22,9 @@ _: {
         pname = "obsbotctl";
         version = "0.1.0-unstable-2026-11-16";
         inherit src;
-        # The workspace lock also covers the Tauri app; only the CLI and its
-        # library are built.
-        cargoLock.lockFile = "${src}/Cargo.lock";
+        # Vendors the whole workspace lock (the Tauri app's crates too); only
+        # the CLI and its library are built.
+        cargoHash = pkgs.lib.fakeHash;
         cargoBuildFlags = [
           "-p"
           "obsbotctl"
