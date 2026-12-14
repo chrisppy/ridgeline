@@ -1,7 +1,11 @@
-# NFS shares for other hosts on the tailnet (tailscale0 is a trusted
-# interface, so no firewall ports). blueridge's ARM writes finished rips here.
+# NFS shares for other hosts on the tailnet. blueridge's ARM writes finished
+# rips here.
 _: {
   configurations.nixos.sideling.module = {
+    # NFSv4 only needs 2049, and only on the tailnet (clients mount with
+    # nfsvers=4.2).
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 2049 ];
+
     services.nfs.server = {
       enable = true;
       # Tailscale's CGNAT range: only tailnet devices can mount. crossmnt
