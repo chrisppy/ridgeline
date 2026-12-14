@@ -34,6 +34,17 @@ in
       # the installer's `nixos` user.
       services.getty.autologinUser = lib.mkForce username;
 
+      # No sops key on the ISO, so no password secret: the owner keeps an
+      # empty password, as before passwords were declarative.
+      sops.secrets = lib.mkForce { };
+      users = {
+        mutableUsers = lib.mkForce true;
+        users.${username} = {
+          hashedPasswordFile = lib.mkForce null;
+          initialPassword = "";
+        };
+      };
+
       system.stateVersion = "26.05";
       time.timeZone = "America/New_York";
     };
