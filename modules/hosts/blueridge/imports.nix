@@ -13,6 +13,7 @@
       niri
       ntfy-alerts
       obs-studio
+      obsbot
       plymouth
       protonmail
       uefi
