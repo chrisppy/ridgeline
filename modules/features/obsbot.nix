@@ -24,7 +24,7 @@ _: {
         inherit src;
         # Vendors the whole workspace lock (the Tauri app's crates too); only
         # the CLI and its library are built.
-        cargoHash = pkgs.lib.fakeHash;
+        cargoHash = "sha256-GDKHwxTBfgtO19nEuDT35RtyvvTaIbfQF1Kbw371S8A=";
         cargoBuildFlags = [
           "-p"
           "obsbotctl"
