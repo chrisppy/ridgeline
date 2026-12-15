@@ -1,23 +1,12 @@
 _: {
-  # Lowercase XDG user dirs (~/documents, ~/downloads, ...). user-dirs.defaults
-  # is what xdg-user-dirs-update writes ~/.config/user-dirs.dirs from, and the
-  # user unit runs it at login, creating the folders.
+  # The standard XDG user dirs (~/Desktop, ~/Documents, ~/Downloads, ...),
+  # from xdg-user-dirs' own defaults. The user unit runs
+  # xdg-user-dirs-update at login, which writes ~/.config/user-dirs.dirs and
+  # creates any missing folders.
   flake.modules.nixos.base =
     { lib, pkgs, ... }:
     {
-      environment = {
-        systemPackages = [ pkgs.xdg-user-dirs ];
-        etc."xdg/user-dirs.defaults".text = lib.generators.toKeyValue { } {
-          DESKTOP = "desktop";
-          DOCUMENTS = "documents";
-          DOWNLOAD = "downloads";
-          MUSIC = "music";
-          PICTURES = "pictures";
-          PUBLICSHARE = "share";
-          TEMPLATES = "templates";
-          VIDEOS = "videos";
-        };
-      };
+      environment.systemPackages = [ pkgs.xdg-user-dirs ];
 
       systemd.user.services.xdg-user-dirs = {
         description = "Create the XDG user dirs";
