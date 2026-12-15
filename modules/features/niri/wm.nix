@@ -17,7 +17,6 @@ _: {
           xcursor-size = config.ridgeline.theme.cursor.size;
           hide-when-typing = _: { };
         };
-        screenshot-path = "~/pictures/screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
         window-rules = [
           {
             matches = [ { app-id = _: { custom = ''r#"^FreeCAD$"#''; }; } ];
