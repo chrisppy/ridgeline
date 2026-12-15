@@ -15,6 +15,7 @@
       obs-studio
       obsbot
       plymouth
+      preservation
       protonmail
       uefi
       zswap
