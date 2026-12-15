@@ -1,4 +1,8 @@
-_: {
+{ config, ... }:
+let
+  inherit (config.flake.meta.owner) username;
+in
+{
   configurations.nixos.smoky.module = {
     # One filesystem, so scrub it once rather than once per subvolume mount.
     services.btrfs.autoScrub = {
@@ -59,6 +63,12 @@ _: {
                     };
                     "@home" = {
                       mountpoint = "/home";
+                      inherit mountOptions;
+                    };
+                    # Kept out of @home, so it's not in /home's snapshots;
+                    # features/preservation.nix empties old entries.
+                    "@cache" = {
+                      mountpoint = "/home/${username}/.cache";
                       inherit mountOptions;
                     };
                   };
