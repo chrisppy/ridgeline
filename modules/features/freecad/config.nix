@@ -3,8 +3,9 @@
 # files and keeps everything else (recent files, window layout, anything else
 # changed in FreeCAD). Only settings that differ from FreeCAD's defaults;
 # FreeCAD fills in the rest.
-{ lib, ... }:
+{ config, lib, ... }:
 let
+  inherit (config.flake.meta.owner) username;
   list = lib.concatStringsSep ",";
   font = "FiraCode Nerd Font Mono";
 in
@@ -16,7 +17,7 @@ in
       BaseApp = {
         Preferences = {
           General = {
-            FileOpenSavePath = "/home/chrisppy/projects/cad";
+            FileOpenSavePath = "/home/${username}/Projects/cad";
             AutoloadModule = "PartDesignWorkbench";
             BackgroundAutoloadModules = "PartDesignWorkbench";
             LockToolBars = true;
