@@ -82,8 +82,8 @@ in
         # ~/.cache is its own subvolume (hosts/<host>/disks.nix), so it stays
         # out of /home's snapshots; apps rebuild whatever goes.
         "d ${home}/.cache 0700 ${username} ${group} 14d"
-        # ~/downloads (the XDG download dir, features/xdg.nix) keeps a month.
-        "d ${home}/downloads 0755 ${username} ${group} 30d"
+        # ~/Downloads (the XDG download dir) keeps a month.
+        "d ${home}/Downloads 0755 ${username} ${group} 30d"
       ];
     };
 }
