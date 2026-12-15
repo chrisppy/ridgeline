@@ -9,6 +9,8 @@
       # add their plugins and their part of init.scm.
       programs.rebar = {
         enable = true;
+        # EDITOR and VISUAL (sops, git, systemctl edit, ...); NixOS defaults to nano.
+        defaultEditor = true;
         # Steel's own modules, which the plugin configuration below uses.
         init = lib.mkBefore ''
           (require "helix/configuration.scm")

@@ -1,8 +1,10 @@
 name: CI
 
-# Builds every host. On master, each host that builds is promoted to its
-# own `tested-<host>` branch, which is what system.autoUpgrade pulls from,
-# so a broken pin update never reaches a machine.
+# Checks the flake (every output evaluating, and devfmt's treefmt
+# formatting and lints) and builds every host. On master, each host that
+# builds is promoted to its own `tested-<host>` branch, which is what
+# system.autoUpgrade pulls from, so a broken pin update never reaches a
+# machine.
 
 on:
   push:
@@ -23,6 +25,44 @@ permissions:
   contents: read
 
 jobs:
+  check:
+    name: flake check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes pipe-operators
+
+      - name: Set up Cachix
+        uses: cachix/cachix-action@v16
+        with:
+          name: red-oxide
+          skipPush: true
+
+      # Evaluates every output, then builds the checks other than the hosts
+      # (treefmt among them). Each host is also a check
+      # (`configurations:nixos:<name>`, modules/meta/nixos.nix), but the
+      # build job below builds those in parallel, with a longer timeout for
+      # uncached packages such as FreeCAD after a nixpkgs bump.
+      - name: Evaluate
+        run: nix flake check --no-build
+
+      - name: Build checks
+        run: |
+          set -o pipefail
+          system=$(nix eval --raw --impure --expr builtins.currentSystem)
+          nix eval --json ".#checks.$system" --apply builtins.attrNames \
+            | jq -r '.[] | select(startswith("configurations:nixos:") | not)' \
+            | while read -r check; do
+                nix build --print-build-logs --no-link ".#checks.$system.\"$check\""
+              done
+
   build:
     name: build ${{ matrix.host }}
     runs-on: ubuntu-latest

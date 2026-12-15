@@ -14,14 +14,9 @@ in
       ...
     }:
     {
-      # Same pin as sideling: the ISO supports both ZFS and bcachefs, so it
-      # hits the same bcachefs-tools build break on 6.18.64+.
-      # TODO: drop with sideling's pin (see hosts/sideling/host.nix).
-      boot.kernelPackages = lib.mkOverride 40 inputs.nixpkgs-kernel.legacyPackages.x86_64-linux.linuxKernel.packages.linux_6_18;
-
       environment = {
-        # The checkout this ISO was built from, for offline installs:
-        # `sudo disko-install --flake /etc/ridgeline#<host> --disk main /dev/...`
+        # The checkout this ISO was built from, which ridgeline-install
+        # (install.nix) installs from.
         etc.ridgeline.source = inputs.self;
         systemPackages = [
           # disko and disko-install, matching the disko module in base
@@ -38,6 +33,17 @@ in
       # Log in as the owner (fish, sudo-rs without a password) rather than
       # the installer's `nixos` user.
       services.getty.autologinUser = lib.mkForce username;
+
+      # No sops key on the ISO, so no password secret: the owner keeps an
+      # empty password, as before passwords were declarative.
+      sops.secrets = lib.mkForce { };
+      users = {
+        mutableUsers = lib.mkForce true;
+        users.${username} = {
+          hashedPasswordFile = lib.mkForce null;
+          initialPassword = "";
+        };
+      };
 
       system.stateVersion = "26.05";
       time.timeZone = "America/New_York";

@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   # A wrapped starship with its starship.toml in the store, colored from
-  # base24-themes. fish starts it (modules/features/fish.nix).
+  # twinight. fish starts it (modules/features/fish.nix).
   flake.modules.nixos.base =
     { config, lib, ... }:
     {
@@ -9,7 +9,7 @@
 
       wrappers.starship = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.starship ];
+        imports = [ inputs.twinight.wrapperModules.starship ];
         base24 = { inherit (config.base24) theme; };
         settings = {
           add_newline = true;

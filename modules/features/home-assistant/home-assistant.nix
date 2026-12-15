@@ -4,18 +4,18 @@ let
 in
 {
   flake.modules.nixos.home-assistant =
-    { config, pkgs, ... }:
+    { config, unstable, ... }:
     let
-      # Track unstable: stable lags months behind upstream, and moving
-      # Home Assistant backwards can break the schemas in .storage.
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
       # HA's frontend port. Since 2026.11 its HTTP settings live in the UI
       # (Settings > System > Network), migrated from the old `http:` YAML.
       port = 8123;
     in
     {
-      # Run unstable's module with unstable's package: 26.05's module always
-      # writes an `http:` block, which HA 2026.11 ignores (and 2027.2 drops).
+      # Track unstable (stable lags months behind upstream, and moving Home
+      # Assistant backwards can break the schemas in .storage), running
+      # unstable's module with unstable's package so the two always match
+      # (HA 2026.8 moved the `http:` settings into the UI, and the module
+      # followed).
       disabledModules = [ "services/home-automation/home-assistant.nix" ];
       imports = [
         "${inputs.nixpkgs-unstable}/nixos/modules/services/home-automation/home-assistant.nix"

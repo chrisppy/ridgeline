@@ -10,7 +10,7 @@
 
       wrappers.ripgrep = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.ripgrep ];
+        imports = [ inputs.twinight.wrapperModules.ripgrep ];
         base24 = { inherit (config.base24) theme; };
       };
 

@@ -1,13 +1,6 @@
-{
-  inputs,
-  ...
-}:
-{
+_: {
   flake.modules.nixos.libation =
-    { pkgs, ... }:
-    let
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-    in
+    { unstable, ... }:
     {
       environment.systemPackages = with unstable; [
         libation

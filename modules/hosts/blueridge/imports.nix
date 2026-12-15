@@ -2,6 +2,7 @@
 {
   configurations.nixos.blueridge.module = {
     imports = with config.flake.modules.nixos; [
+      arm
       autoupgrade
       caddy
       design
@@ -11,6 +12,8 @@
       media
       niri
       ntfy-alerts
+      obs-studio
+      obsbot
       plymouth
       protonmail
       uefi

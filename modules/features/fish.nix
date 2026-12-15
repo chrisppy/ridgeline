@@ -3,7 +3,7 @@ let
   inherit (config.flake.meta.owner) username;
 in
 {
-  # A wrapped fish as everyone's shell, colored from base24-themes. It still
+  # A wrapped fish as everyone's shell, colored from twinight. It still
   # reads /etc/fish (NixOS's environment and completions), and starts
   # starship and defines yazi's `y`. Other features add their aliases with
   # wrappers.fish.shellAliases (bat, eza, grep).
@@ -21,7 +21,7 @@ in
       imports = [ inputs.nix-wrapper-modules.nixosModules.fish ];
 
       wrappers.fish = {
-        imports = [ inputs.base24-themes.wrapperModules.fish ];
+        imports = [ inputs.twinight.wrapperModules.fish ];
         base24 = { inherit (config.base24) theme; };
 
         # Keep reading /etc/fish: NixOS's PATH, environment and completions.

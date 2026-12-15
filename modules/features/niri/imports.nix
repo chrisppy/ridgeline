@@ -12,9 +12,9 @@
       ];
 
       # The wrapper's package is the overlay's niri. Colors (focus ring,
-      # borders, tabs) come from base24-themes.
+      # borders, tabs) come from twinight.
       wrappers.niri = {
-        imports = [ inputs.base24-themes.wrapperModules.niri ];
+        imports = [ inputs.twinight.wrapperModules.niri ];
         base24 = { inherit (config.base24) theme; };
       };
     };

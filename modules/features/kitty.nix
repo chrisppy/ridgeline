@@ -11,7 +11,7 @@
       };
 
     # A wrapped kitty with its kitty.conf in the store, colored from
-    # base24-themes. The font and opacity come from ridgeline.theme.
+    # twinight. The font and opacity come from ridgeline.theme.
     nixos.pc =
       { config, pkgs, ... }:
       let
@@ -25,7 +25,7 @@
 
         wrappers.kitty = {
           enable = true;
-          imports = [ inputs.base24-themes.wrapperModules.kitty ];
+          imports = [ inputs.twinight.wrapperModules.kitty ];
           base24 = {
             inherit (config.base24) theme;
             opacity = opacity.terminal;

@@ -6,21 +6,17 @@
 # being recomposable keeps its own pins (tack traces a note on eval).
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/nixos-26.05"
+url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.nixpkgs-unstable]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
-# TODO: drop once bcachefs-tools builds against 6.18.64+ (see hosts/sideling/host.nix)
-[inputs.nixpkgs-kernel]
-url = "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f"
-
 # Pins with tack and only exports lib, so nothing to follow.
-[inputs.base24-themes]
-url = "github:red-oxide/base24-themes"
+[inputs.twinight]
+url = "github:red-oxide/twinight"
 
 [inputs.birdland]
-follows = { base24-themes = "base24-themes", devfmt = "devfmt", nixpkgs = "nixpkgs" }
+follows = { devfmt = "devfmt", nixpkgs = "nixpkgs", twinight = "twinight" }
 url     = "github:red-oxide/birdland"
 
 [inputs.devfmt]
@@ -31,9 +27,22 @@ url     = "github:red-oxide/devfmt"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/disko"
 
+# Automatic Ripping Machine, natively (blueridge).
+[inputs.arm-flake]
+follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
+url     = "github:chrisppy/arm-flake"
+
 [inputs.freecad-flake]
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:chrisppy/freecad-flake"
+
+# HausPanel, a Home Assistant integration (wall, phone and security panels),
+# at its newest release. Installed as a custom component on sideling
+# (features/home-assistant/hauspanel.nix).
+[inputs.hauspanel]
+tag  = "v{version}"
+type = "fetch"
+url  = "github:alpacalabs-de/hauspanel"
 
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"

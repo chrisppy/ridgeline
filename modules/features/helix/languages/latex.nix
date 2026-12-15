@@ -7,7 +7,7 @@ _: {
       {
         # Toolchain, for the shell too.
         environment.systemPackages = with pkgs; [
-          texlive.combined.scheme-small
+          texliveSmall
         ];
 
         # Only hx needs these: on its PATH alone.

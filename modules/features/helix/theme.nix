@@ -1,10 +1,10 @@
 { inputs, ... }:
 
 let
-  base24 = inputs.base24-themes.lib.base24;
+  base24 = inputs.twinight.lib.base24;
 in
 {
-  # Helix's colors come from base24-themes, baked into the wrapped hx
+  # Helix's colors come from twinight, baked into the wrapped hx
   # (modules/features/helix).
   flake.modules.nixos.base =
     { config, ... }:
