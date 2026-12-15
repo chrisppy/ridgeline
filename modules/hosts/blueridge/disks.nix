@@ -1,4 +1,8 @@
-_: {
+{ config, ... }:
+let
+  inherit (config.flake.meta.owner) username;
+in
+{
   # The Sabrent NVMe only. Named by id so the installer can't land on one of
   # the SATA drives (sda-sdg), which this config doesn't touch.
   #
@@ -65,6 +69,12 @@ _: {
                     };
                     "@home" = {
                       mountpoint = "/home";
+                      inherit mountOptions;
+                    };
+                    # Kept out of @home, so it's not in /home's snapshots;
+                    # features/preservation.nix empties old entries.
+                    "@cache" = {
+                      mountpoint = "/home/${username}/.cache";
                       inherit mountOptions;
                     };
                   };
