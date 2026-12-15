@@ -4,28 +4,26 @@ let
 in
 {
   flake.modules = {
-    nixos.base =
-      { config, ... }:
-      {
-        networking = {
-          firewall.trustedInterfaces = [
-            config.services.tailscale.interfaceName
+    nixos.base = {
+      # tailscale0 is not a trusted interface: every tailnet device
+      # (phones, anything shared in) would reach every port on every
+      # host. Services meant for the tailnet open their own ports with
+      # networking.firewall.interfaces.tailscale0 (sideling's NFS,
+      # blueridge's ARM UI).
+      services.tailscale =
+        let
+          flags = [
+            "--operator=${username}"
+            "--accept-dns=true"
           ];
+        in
+        {
+          enable = true;
+          extraUpFlags = flags;
+          extraSetFlags = flags;
+          openFirewall = true;
+          useRoutingFeatures = "both";
         };
-        services.tailscale =
-          let
-            flags = [
-              "--operator=${username}"
-              "--accept-dns=true"
-            ];
-          in
-          {
-            enable = true;
-            extraUpFlags = flags;
-            extraSetFlags = flags;
-            openFirewall = true;
-            useRoutingFeatures = "both";
-          };
-      };
+    };
   };
 }
