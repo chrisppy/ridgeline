@@ -36,6 +36,12 @@ url     = "github:chrisppy/arm-flake"
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:chrisppy/freecad-flake"
 
+# ConstructCraft (BIM), which isn't in nixpkgs. Keeps its own nixpkgs so the
+# red-oxide Cachix has it prebuilt; it takes a long time to compile.
+[inputs.constructcraft-flake]
+follows = { devfmt = "devfmt" }
+url     = "github:chrisppy/constructcraft-flake"
+
 # HausPanel, a Home Assistant integration (wall, phone and security panels),
 # at its newest release. Installed as a custom component on sideling
 # (features/home-assistant/hauspanel.nix).

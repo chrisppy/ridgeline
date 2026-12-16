@@ -2,6 +2,7 @@
   "$declared": {
     "arm-flake": "github:chrisppy/arm-flake",
     "birdland": "github:red-oxide/birdland",
+    "constructcraft-flake": "github:chrisppy/constructcraft-flake",
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
     "freecad-flake": "github:chrisppy/freecad-flake",
@@ -32,6 +33,15 @@
     "rev": "b51f75ecf976b1ba5f74f3b5c9cb9136029e919b",
     "narHash": "sha256-LkPjyxqABLZH07fM9iKGb7YkG7rkMBAK9oh5SqR2voQ=",
     "lastModified": 1797425095,
+    "public": true
+  },
+  "constructcraft-flake": {
+    "type": "github",
+    "owner": "chrisppy",
+    "repo": "constructcraft-flake",
+    "rev": "06e27e8412cc3a52e611f25469593e1a98cfd2e1",
+    "narHash": "sha256-sFDK/bmgSvZkmpnj6PnXna858+/TmisUAQT4Pl3AjD0=",
+    "lastModified": 1797429604,
     "public": true
   },
   "devfmt": {
