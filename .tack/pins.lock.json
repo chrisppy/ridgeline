@@ -125,9 +125,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "pressbox",
-    "rev": "c233afbd59d31adfaa3e7c21a5480372ca6f448a",
-    "narHash": "sha256-qfcs74vTTXriJBWpE7vIjVIC+CgcKZ1Ck5xxmK2mLjU=",
-    "lastModified": 1797492494,
+    "rev": "452dd5346e3dd3fd7cea5d1cb82ee074fcf24506",
+    "narHash": "sha256-RkCVkeKVE1oP/q2dz8Zw6kfw9/gmNxVqOCoJmk7krmk=",
+    "lastModified": 1797557191,
     "public": true
   },
   "rebar": {
