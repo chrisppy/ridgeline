@@ -8,6 +8,7 @@
       design
       greetd
       intel-arc
+      ios-simulator
       libation
       media
       niri
