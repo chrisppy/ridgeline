@@ -59,9 +59,9 @@ url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
 
+# Pins with tack and isn't recomposable, so nothing to follow.
 [inputs.pressbox]
-follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
-url     = "github:red-oxide/pressbox"
+url = "github:red-oxide/pressbox"
 
 # The tack CLI; nixpkgs only packages 1.0.x. Keeps its own nixpkgs so
 # cache.manic.systems has it prebuilt.
