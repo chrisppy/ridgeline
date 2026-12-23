@@ -21,18 +21,18 @@
     "type": "github",
     "owner": "chrisppy",
     "repo": "arm-flake",
-    "rev": "7eb85bad4f3b210aa1c37da46bc00c616a613c40",
-    "narHash": "sha256-x+YPd8nZrzxOJsyP4E//b0c/d7tDDqE3GAztXhr74SY=",
-    "lastModified": 1797921209,
+    "rev": "e04d8ba4c169bedafd5afff9c84c6c31492f5365",
+    "narHash": "sha256-GMHNkiSVL3Q8Joi/VmMj4Z7mZymt5uM2dmWa5whPOtA=",
+    "lastModified": 1798004843,
     "public": true
   },
   "birdland": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "a7b05afffcc6ae3d4bdb19a1479e38becb5473a6",
-    "narHash": "sha256-xGjdbw8Qdzwv7PYZ/ck4EenaERZIiFAIPHd2Z2UepLw=",
-    "lastModified": 1797925653,
+    "rev": "5553a423daadcc95a18270f6081d1d6e660cf7b7",
+    "narHash": "sha256-604s0qSDj9aedd/DnrMXHSlnSfd0/ldQ4qQreB3Pyh8=",
+    "lastModified": 1798011579,
     "public": true
   },
   "constructcraft-flake": {
@@ -57,9 +57,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
-    "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
-    "lastModified": 1797831594,
+    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+    "lastModified": 1797949780,
     "public": true
   },
   "freecad-flake": {
@@ -125,18 +125,18 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "pressbox",
-    "rev": "2ea20512ef96d13bb76c0653b2a137780c2696a5",
-    "narHash": "sha256-bxvIUMq30vaEgCqoMPomIWgNjVtkiTuK5Tmz6cr6hWU=",
-    "lastModified": 1797925230,
+    "rev": "31ff451fc7cdc8552fe570265103758f1b045987",
+    "narHash": "sha256-vaAlK5+Kgd3mfM41qCqll0zEFL7WMG5rLG+MAGs0ZfA=",
+    "lastModified": 1798010921,
     "public": true
   },
   "rebar": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "rebar",
-    "rev": "55ed13a6a56888f0b02883eb2d3be1292db67a7b",
-    "narHash": "sha256-r49Y83FWAI24gqqGNCCuVrT16vUGhmz5WmbUt+uVueo=",
-    "lastModified": 1797914654,
+    "rev": "de5847d6977ca641f7c713b158c3ebec041c888e",
+    "narHash": "sha256-m+1LPKbr93Tu8lGl0uH9vldx6JDV0ttIQGQ2prE8Lrc=",
+    "lastModified": 1797997857,
     "public": true
   },
   "sops-nix": {
