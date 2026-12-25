@@ -10,6 +10,7 @@
       intel-arc
       ios-simulator
       libation
+      logitech
       media
       niri
       ntfy-alerts
@@ -17,6 +18,7 @@
       obsbot
       plymouth
       protonmail
+      scarlett
       uefi
       zswap
     ];
