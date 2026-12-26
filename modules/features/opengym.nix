@@ -13,12 +13,38 @@ in
     let
       cfg = config.services.opengym;
       mcpPort = 3110;
+
+      # Upstream's Nix packages (1.4.7) leave out files their Dockerfiles
+      # copy, so both fail at start with ERR_MODULE_NOT_FOUND. Add them, until
+      # contrib/nix copies them itself.
+      src = inputs.opengym;
+      upstream = import "${src}/contrib/nix/default.nix" { inherit pkgs; };
+      packages = upstream // {
+        # server.js imports from these directories, not just top-level *.js.
+        opengym-api = upstream.opengym-api.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            cp -r integrations library oidc sources trainers package.json $out/lib/opengym-api/
+          '';
+        });
+        # The shared frontend/src/lib modules import ../../../api/coach/core,
+        # and need their package.json files to load as ES modules.
+        opengym-mcp = upstream.opengym-mcp.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            cp package.json $out/lib/opengym-mcp/
+            cp ${src}/frontend/package.json $out/lib/frontend/
+            mkdir -p $out/lib/api/coach
+            cp ${src}/api/package.json $out/lib/api/
+            cp -r ${src}/api/coach/core $out/lib/api/coach/
+          '';
+        });
+      };
     in
     {
       imports = [ "${inputs.opengym}/contrib/nix/opengym.nix" ];
 
       services.opengym = {
         enable = true;
+        package = packages;
         apiPort = 3010; # zwave-js-ui has 3000
         # Passkeys are bound to this hostname: changing it later invalidates
         # every passkey made on the old one.
