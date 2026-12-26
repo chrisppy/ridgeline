@@ -50,6 +50,13 @@ tag  = "v{version}"
 type = "fetch"
 url  = "github:alpacalabs-de/hauspanel"
 
+# openGym, a workout and body-weight tracker (sideling), at its newest
+# release. Its NixOS module is imported from the source (features/opengym.nix).
+[inputs.opengym]
+tag  = "v{version}"
+type = "fetch"
+url  = "github:DuarteSantos8/openGym"
+
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 
