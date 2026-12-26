@@ -11,6 +11,7 @@
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
+    "opengym": "github:DuarteSantos8/openGym",
     "pressbox": "github:red-oxide/pressbox",
     "rebar": "github:red-oxide/rebar",
     "sops-nix": "github:Mic92/sops-nix",
@@ -90,9 +91,9 @@
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "18ab4c5796cf8b8df9f4cd84307613400504cbb0",
-    "narHash": "sha256-QBVNS1q3fHrr1TDWLIYWgvJ+9f7ppE+RpyNZx4/NfWs=",
-    "lastModified": 1798157354
+    "rev": "d46ef08cd04d7af228b7350190e3b42c364c515c",
+    "narHash": "sha256-SAcykzKf0WqANDPrtJeIcd4Gs1nRug94O7YvM/X/tAk=",
+    "lastModified": 1798243395
   },
   "nix-wrapper-modules": {
     "type": "github",
@@ -120,6 +121,21 @@
     "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
     "lastModified": 1798133650,
     "public": true
+  },
+  "opengym": {
+    "type": "github",
+    "owner": "DuarteSantos8",
+    "repo": "openGym",
+    "rev": "30ae44c570373143a8c774d5ed0b056cc6c71c7b",
+    "narHash": "sha256-sIBX5EvNvOF2hLbLYQrIOESWTvAAyPcBbj8LQ9xMQP0=",
+    "lastModified": 1797194171,
+    "archive": {
+      "hash": "sha256-LeQq0YlE2N5r10tjK0n9YXL190h4EYDRtgAmN2W2GTE=",
+      "outHash": "sha256-MgyIKyYgH4N/fhe0k9I95TnylHdId2Mhf2pmSnlGCx4="
+    },
+    "public": true,
+    "tag": "v1.4.7",
+    "version": "1.4.7"
   },
   "pressbox": {
     "type": "github",
