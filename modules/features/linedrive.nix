@@ -34,7 +34,7 @@ in
 
       sops.secrets = {
         arm_makemkv_key = { };
-        arm_omdb_api_key = { };
+        linedrive_omdb_key = { };
         ntfy_alerts_token = { };
       };
 
@@ -49,7 +49,7 @@ in
         makemkvPackage = unstable.makemkv;
         makemkvKeyFile = secrets.arm_makemkv_key.path;
         # Where discs that TheDiscDb doesn't list are looked up.
-        omdbKeyFile = secrets.arm_omdb_api_key.path;
+        omdbKeyFile = secrets.linedrive_omdb_key.path;
         ntfy = {
           url = "https://${mkDomain "ntfy"}/discs";
           tokenFile = secrets.ntfy_alerts_token.path;
