@@ -18,6 +18,7 @@
       mealie
       ntfy
       ntfy-alerts
+      opengym
       pressbox
       zwave
     ];
