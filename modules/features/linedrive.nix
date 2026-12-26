@@ -34,8 +34,8 @@ in
 
       sops.secrets = {
         arm_makemkv_key = { };
+        arm_omdb_api_key = { };
         ntfy_alerts_token = { };
-        # linedrive_tmdb_key = { };
       };
 
       services.linedrive = {
@@ -48,9 +48,8 @@ in
         # current one.
         makemkvPackage = unstable.makemkv;
         makemkvKeyFile = secrets.arm_makemkv_key.path;
-        # Discs TheDiscDb doesn't list are looked up on TMDb. To turn that on,
-        # add linedrive_tmdb_key to secrets.yaml and uncomment both lines.
-        # tmdbKeyFile = secrets.linedrive_tmdb_key.path;
+        # Where discs that TheDiscDb doesn't list are looked up.
+        omdbKeyFile = secrets.arm_omdb_api_key.path;
         ntfy = {
           url = "https://${mkDomain "ntfy"}/discs";
           tokenFile = secrets.ntfy_alerts_token.path;
