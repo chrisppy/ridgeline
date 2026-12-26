@@ -11,6 +11,13 @@ in
     }:
     let
       cfgFile = "zwave-js-keys.json";
+
+      # Built with Node 24: Node 26, unstable's default now, refuses yargs'
+      # extensionless ESM entry that the build's esm2cjs step loads with
+      # require(). Drop this once unstable's zwave-js-server builds as is.
+      zwave-js-server = unstable.zwave-js-server.override {
+        buildNpmPackage = unstable.buildNpmPackage.override { nodejs = unstable.nodejs_24; };
+      };
     in
     {
       users.groups.uucp.members = [
@@ -41,7 +48,7 @@ in
 
       services.zwave-js = {
         enable = true;
-        package = unstable.zwave-js-server;
+        package = zwave-js-server;
         port = 3000;
         secretsConfigFile = config.sops.templates.${cfgFile}.path;
         serialPort = "/dev/serial/by-id/usb-Nabu_Casa_ZWA-2_80B54EE5E558-if00";
