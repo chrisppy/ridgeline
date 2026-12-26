@@ -12,23 +12,12 @@ in
     let
       cfgFile = "zwave-js-keys.json";
 
-      # Home Assistant 2026.11 (zwave-js-server-python 0.75) needs server
-      # schema 52; nixpkgs-unstable still ships 3.11.0 (schema 51). Drop this
-      # once unstable has 3.12.0 or newer.
-      zwave-js-server = unstable.zwave-js-server.overrideAttrs (_old: rec {
-        version = "3.12.0";
-        src = unstable.fetchFromGitHub {
-          owner = "zwave-js";
-          repo = "zwave-js-server";
-          rev = version;
-          hash = "sha256-jhHeQfWtDPEnSdA9/s6p04f++3JHMeC/AWsGNgWpv9o=";
-        };
-        npmDeps = unstable.fetchNpmDeps {
-          name = "zwave-js-server-${version}-npm-deps";
-          inherit src;
-          hash = "sha256-BirJSLT6HbdD78RmS1Vyq+g4j0x4K8nKEdWeGDz+L3k=";
-        };
-      });
+      # Built with Node 24: Node 26, unstable's default now, refuses yargs'
+      # extensionless ESM entry that the build's esm2cjs step loads with
+      # require(). Drop this once unstable's zwave-js-server builds as is.
+      zwave-js-server = unstable.zwave-js-server.override {
+        buildNpmPackage = unstable.buildNpmPackage.override { nodejs = unstable.nodejs_24; };
+      };
     in
     {
       users.groups.uucp.members = [
