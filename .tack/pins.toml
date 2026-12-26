@@ -27,10 +27,10 @@ url     = "github:red-oxide/devfmt"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/disko"
 
-# Automatic Ripping Machine, natively (blueridge).
-[inputs.arm-flake]
-follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
-url     = "github:chrisppy/arm-flake"
+# Rips discs for Jellyfin (blueridge). Pins with tack and isn't recomposable,
+# so nothing to follow, and the red-oxide Cachix has it prebuilt.
+[inputs.linedrive]
+url = "github:red-oxide/linedrive"
 
 [inputs.freecad-flake]
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }

@@ -1,5 +1,5 @@
-# NFS shares for other hosts on the tailnet. blueridge's ARM writes finished
-# rips here.
+# NFS shares for other hosts on the tailnet. blueridge's linedrive files
+# finished rips here.
 _: {
   configurations.nixos.sideling.module = {
     # NFSv4 only needs 2049, and only on the tailnet (clients mount with

@@ -2,7 +2,6 @@
 {
   configurations.nixos.blueridge.module = {
     imports = with config.flake.modules.nixos; [
-      arm
       autoupgrade
       caddy
       design
@@ -10,6 +9,7 @@
       intel-arc
       ios-simulator
       libation
+      linedrive
       logitech
       media
       niri

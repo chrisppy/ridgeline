@@ -1,12 +1,12 @@
 {
   "$declared": {
-    "arm-flake": "github:chrisppy/arm-flake",
     "birdland": "github:red-oxide/birdland",
     "constructcraft-flake": "github:chrisppy/constructcraft-flake",
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
     "freecad-flake": "github:chrisppy/freecad-flake",
     "hauspanel": "github:alpacalabs-de/hauspanel",
+    "linedrive": "github:red-oxide/linedrive",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
@@ -17,15 +17,6 @@
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
     "twinight": "github:red-oxide/twinight"
-  },
-  "arm-flake": {
-    "type": "github",
-    "owner": "chrisppy",
-    "repo": "arm-flake",
-    "rev": "b0ed0195a5e08e83931e254c4e24a704695fb2c8",
-    "narHash": "sha256-yhvefNAcqKIRttNOSqnTo+UehwsltT52ze/fmylIfU8=",
-    "lastModified": 1798177485,
-    "public": true
   },
   "birdland": {
     "type": "github",
@@ -86,6 +77,15 @@
     "public": true,
     "tag": "v1.42.0",
     "version": "1.42.0"
+  },
+  "linedrive": {
+    "type": "github",
+    "owner": "red-oxide",
+    "repo": "linedrive",
+    "rev": "2ea9326db8e8eac94158e942a522161daf787e80",
+    "narHash": "sha256-HrwgBsoTVAcI5bJjb3fT/jFsb+RzZEX0q7USNf78RRU=",
+    "lastModified": 1798252508,
+    "public": true
   },
   "niri-nix": {
     "type": "git",
