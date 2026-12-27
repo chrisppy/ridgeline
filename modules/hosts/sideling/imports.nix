@@ -16,6 +16,7 @@
       home-assistant
       jellyfin
       mealie
+      mealie-mcp
       ntfy
       ntfy-alerts
       opengym
