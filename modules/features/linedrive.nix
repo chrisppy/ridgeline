@@ -9,9 +9,15 @@ let
 in
 {
   flake.modules.nixos.linedrive =
-    { config, unstable, ... }:
+    {
+      config,
+      pkgs,
+      unstable,
+      ...
+    }:
     let
       inherit (config.sops) secrets;
+      inherit (inputs.linedrive.packages.${pkgs.stdenv.hostPlatform.system}) handbrake-qsv;
 
       # 10-bit AV1 with Quick Sync, original audio, every track. A lower
       # quality number is better and bigger.
@@ -48,6 +54,18 @@ in
         # MakeMKV deletes old releases from its server; unstable tracks the
         # current one.
         makemkvPackage = unstable.makemkv;
+        # linedrive builds HandBrake from nixos-unstable, where ffmpeg 8.1.4
+        # already has one of HandBrake's patches (A26), so it fails to apply.
+        # The release still has 8.1.3. Drop this once linedrive's nixpkgs pin
+        # has a HandBrake without that patch.
+        handbrakePackage = handbrake-qsv.override {
+          inherit (pkgs)
+            handbrake
+            libdrm
+            libva
+            libvpl
+            ;
+        };
         makemkvKeyFile = secrets.makemkv_key.path;
         # Where discs that TheDiscDb doesn't list are looked up.
         omdbKeyFile = secrets.linedrive_omdb_key.path;
