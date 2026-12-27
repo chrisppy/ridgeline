@@ -17,6 +17,7 @@
       jellyfin
       mealie
       ntfy
+      nixarr
       ntfy-alerts
       opengym
       pressbox
