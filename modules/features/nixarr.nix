@@ -21,6 +21,10 @@ in
     { config, pkgs, ... }:
     let
       cfg = config.nixarr;
+      auth = {
+        required = "DisabledForLocalAddresses";
+        method = "Forms";
+      };
     in
     {
       imports = [ inputs.nixarr.nixosModules.default ];
@@ -69,17 +73,27 @@ in
         };
       };
 
-      services.caddy.virtualHosts =
-        mkVHost "sonarr" cfg.sonarr.port
-        // mkVHost "radarr" cfg.radarr.port
-        // mkVHost "prowlarr" cfg.prowlarr.port
-        // {
-          # Transmission listens inside the VPN namespace.
-          ${mkDomain "transmission"}.extraConfig = ''
-            ${caddyTls}
-            reverse_proxy ${namespace}:${toString cfg.transmission.uiPort}
-          '';
-        };
+      # nixarr's settings sync talks to each app's API from this host, and
+      # needs them to skip sign-in for local addresses. Caddy is local too,
+      # so in practice anyone on the tailnet gets in, as with Transmission.
+      # Forms sign-in still applies to anything that isn't.
+      services = {
+        sonarr.settings.auth = auth;
+        radarr.settings.auth = auth;
+        prowlarr.settings.auth = auth;
+
+        caddy.virtualHosts =
+          mkVHost "sonarr" cfg.sonarr.port
+          // mkVHost "radarr" cfg.radarr.port
+          // mkVHost "prowlarr" cfg.prowlarr.port
+          // {
+            # Transmission listens inside the VPN namespace.
+            ${mkDomain "transmission"}.extraConfig = ''
+              ${caddyTls}
+              reverse_proxy ${namespace}:${toString cfg.transmission.uiPort}
+            '';
+          };
+      };
 
       # ProtonVPN forwards a port per session, and only while it's asked again
       # every minute over NAT-PMP. Keep it mapped, and Transmission's peer port
