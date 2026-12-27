@@ -1,20 +1,20 @@
 # Sonarr, Radarr and Prowlarr, with Transmission confined to a ProtonVPN
-# WireGuard tunnel, via nixarr (github.com/rasmus-kirk/nixarr). Each web UI is
-# behind Caddy like the other services: sonarr, radarr, prowlarr and
-# transmission .palmerlife.online. None of their ports is open.
+# WireGuard tunnel, via nixarr (github.com/rasmus-kirk/nixarr). Home LAN only,
+# not the tailnet: http://sideling:8989 Sonarr, :7878 Radarr, :9696 Prowlarr
+# and :9091 Transmission, open on the LAN interface alone.
 #
 # The library stays /stillhouse/data/media/{Movies,TV Shows}, Jellyfin's and
 # linedrive's: set those as the root folders in Sonarr and Radarr. nixarr's
 # own media directory only holds downloads.
 { config, inputs, ... }:
 let
-  inherit (config.flake.lib) caddyTls mkDomain mkVHost;
   owner = config.flake.meta.owner.username;
   library = "/stillhouse/data/media";
   # ProtonVPN's WireGuard gateway, which answers NAT-PMP.
   protonGateway = "10.2.0.1";
   # The VPN namespace's own address, as VPN-Confinement sets it up.
   namespace = "192.168.15.1";
+  lan = "enp3s0";
 in
 {
   flake.modules.nixos.nixarr =
@@ -43,8 +43,9 @@ in
         vpn = {
           enable = true;
           wgConf = config.sops.secrets.protonvpn_wg_conf.path;
-          # Only this host reaches into the namespace (Caddy, over its
-          # bridge), not the LAN: port mappings into it skip the firewall.
+          # Only this host reaches into the namespace (nixarr's nginx, over
+          # its bridge), not the LAN directly: port mappings into it would
+          # skip the firewall.
           exposeOnLAN = false;
           accessibleFrom = [ "192.168.15.0/24" ];
         };
@@ -54,8 +55,9 @@ in
           vpn.enable = true;
           # Placeholder: protonvpn-port-forward sets the real one.
           peerPort = 51413;
-          # Transmission answers only Host names it knows.
-          extraSettings.rpc-host-whitelist = mkDomain "transmission";
+          # Transmission answers only Host names it knows (and IP addresses).
+          # nixarr's nginx on :9091 forwards the LAN into the namespace.
+          extraSettings.rpc-host-whitelist = "sideling,sideling.*";
         };
 
         sonarr = {
@@ -74,26 +76,21 @@ in
       };
 
       # nixarr's settings sync talks to each app's API from this host, and
-      # needs them to skip sign-in for local addresses. Caddy is local too,
-      # so in practice anyone on the tailnet gets in, as with Transmission.
-      # Forms sign-in still applies to anything that isn't.
+      # needs them to skip sign-in for local addresses, which the whole LAN
+      # counts as. Forms sign-in still applies to anything else.
       services = {
         sonarr.settings.auth = auth;
         radarr.settings.auth = auth;
         prowlarr.settings.auth = auth;
-
-        caddy.virtualHosts =
-          mkVHost "sonarr" cfg.sonarr.port
-          // mkVHost "radarr" cfg.radarr.port
-          // mkVHost "prowlarr" cfg.prowlarr.port
-          // {
-            # Transmission listens inside the VPN namespace.
-            ${mkDomain "transmission"}.extraConfig = ''
-              ${caddyTls}
-              reverse_proxy ${namespace}:${toString cfg.transmission.uiPort}
-            '';
-          };
       };
+
+      # The LAN only: not tailscale0, and not the VPN.
+      networking.firewall.interfaces.${lan}.allowedTCPPorts = [
+        cfg.sonarr.port
+        cfg.radarr.port
+        cfg.prowlarr.port
+        cfg.transmission.uiPort
+      ];
 
       # ProtonVPN forwards a port per session, and only while it's asked again
       # every minute over NAT-PMP. Keep it mapped, and Transmission's peer port
