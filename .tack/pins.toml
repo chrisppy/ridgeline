@@ -57,6 +57,13 @@ tag  = "v{version}"
 type = "fetch"
 url  = "github:DuarteSantos8/openGym"
 
+# An MCP server for Mealie (sideling), at its newest release; its versions
+# follow Mealie's. Built from the source in features/mealie-mcp.nix.
+[inputs.better-mealie-mcp]
+tag  = "v{version}"
+type = "fetch"
+url  = "github:djwmarcx/better-mealie-mcp"
+
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 

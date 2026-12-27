@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "better-mealie-mcp": "github:djwmarcx/better-mealie-mcp",
     "birdland": "github:red-oxide/birdland",
     "constructcraft-flake": "github:chrisppy/constructcraft-flake",
     "devfmt": "github:red-oxide/devfmt",
@@ -17,6 +18,21 @@
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
     "twinight": "github:red-oxide/twinight"
+  },
+  "better-mealie-mcp": {
+    "type": "github",
+    "owner": "djwmarcx",
+    "repo": "better-mealie-mcp",
+    "rev": "cebbcbfee563abcddcd52977f4d3ee2ff1df2554",
+    "narHash": "sha256-/5mgCQ7N98Qfra5syMn8Fz8o4E31M2E5ib8LGrxrLiA=",
+    "lastModified": 1797406244,
+    "archive": {
+      "hash": "sha256-dG76SqtYbvGsPRZjWi8h+oMWdbjA/Q+Dvnhxh+jAqRk=",
+      "outHash": "sha256-TB9P2q2juIzq1Z9LFos9iGLPkW9Xs/yj/8+MXS7Z15Y="
+    },
+    "public": true,
+    "tag": "v3.33.0",
+    "version": "3.33.0"
   },
   "birdland": {
     "type": "github",
