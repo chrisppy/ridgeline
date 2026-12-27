@@ -82,9 +82,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "linedrive",
-    "rev": "98d009482cffde9820ee521bf8e6f01e05827967",
-    "narHash": "sha256-b8ymX3pvWmbVa1u+tbYo5jYECglS/GmQ2akDjfQnJYg=",
-    "lastModified": 1798326005,
+    "rev": "5c0b95186d1162aff7d5aa6f356f4c4f0433f3ef",
+    "narHash": "sha256-pE0yxBy/l+kIibFf1pAf+s7LHq94kOTFt5Ti1icoEhM=",
+    "lastModified": 1798328763,
     "public": true
   },
   "niri-nix": {

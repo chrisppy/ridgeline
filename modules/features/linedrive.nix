@@ -33,8 +33,9 @@ in
       imports = [ inputs.linedrive.nixosModules.default ];
 
       sops.secrets = {
-        arm_makemkv_key = { };
         linedrive_omdb_key = { };
+        linedrive_opensubtitles_key = { };
+        makemkv_key = { };
         ntfy_alerts_token = { };
       };
 
@@ -47,9 +48,15 @@ in
         # MakeMKV deletes old releases from its server; unstable tracks the
         # current one.
         makemkvPackage = unstable.makemkv;
-        makemkvKeyFile = secrets.arm_makemkv_key.path;
+        makemkvKeyFile = secrets.makemkv_key.path;
         # Where discs that TheDiscDb doesn't list are looked up.
         omdbKeyFile = secrets.linedrive_omdb_key.path;
+        # Episodes whose numbers are only guesses are transcribed here and
+        # compared with subtitles before they're filed.
+        listen = {
+          enable = true;
+          opensubtitles.keyFile = secrets.linedrive_opensubtitles_key.path;
+        };
         ntfy = {
           url = "https://${mkDomain "ntfy"}/discs";
           tokenFile = secrets.ntfy_alerts_token.path;
