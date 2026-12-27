@@ -20,6 +20,7 @@
       ntfy
       ntfy-alerts
       opengym
+      plated
       pressbox
       zwave
     ];

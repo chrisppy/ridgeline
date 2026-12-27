@@ -73,6 +73,11 @@ url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
 
+# The Plate by Plate food log server (sideling). Pins with tack and isn't
+# recomposable, so nothing to follow, and the red-oxide Cachix has it prebuilt.
+[inputs.plate-by-plate]
+url = "github:red-oxide/plate-by-plate"
+
 # Pins with tack and isn't recomposable, so nothing to follow.
 [inputs.pressbox]
 url = "github:red-oxide/pressbox"

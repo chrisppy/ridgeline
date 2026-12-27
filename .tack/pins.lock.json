@@ -13,6 +13,7 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
     "opengym": "github:DuarteSantos8/openGym",
+    "plate-by-plate": "github:red-oxide/plate-by-plate",
     "pressbox": "github:red-oxide/pressbox",
     "rebar": "github:red-oxide/rebar",
     "sops-nix": "github:Mic92/sops-nix",
@@ -152,6 +153,15 @@
     "public": true,
     "tag": "v1.4.7",
     "version": "1.4.7"
+  },
+  "plate-by-plate": {
+    "type": "github",
+    "owner": "red-oxide",
+    "repo": "plate-by-plate",
+    "rev": "1573474146eac5ccdbff1e98778001075f54ca0c",
+    "narHash": "sha256-drYBd5zs4wgTykJBlOPkHo+mr3EwhWXufkvFelBXq0Q=",
+    "lastModified": 1798404949,
+    "public": true
   },
   "pressbox": {
     "type": "github",
