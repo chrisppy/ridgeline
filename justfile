@@ -47,6 +47,10 @@ check:
 fmt:
     nix fmt
 
+# Draw the hosts and network (result/main.svg, result/network.svg)
+topology:
+    nix build .#topology.x86_64-linux.config.output
+
 # Remove local build results
 clean:
     rm -f result result-*

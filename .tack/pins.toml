@@ -67,6 +67,11 @@ tag  = "v{version}"
 type = "fetch"
 url  = "github:djwmarcx/better-mealie-mcp"
 
+# Draws the hosts and network as SVGs: `just topology` (meta/topology.nix).
+[inputs.nix-topology]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:oddlama/nix-topology"
+
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 

@@ -12,5 +12,8 @@ _: {
         useNetworkd = lib.mkForce false;
       };
       systemd.network.enable = lib.mkForce false;
+
+      # NetworkManager's Wi-Fi, which nix-topology can't see.
+      topology.self.interfaces.wifi.network = "home";
     };
 }

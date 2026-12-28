@@ -25,7 +25,12 @@
       { module }:
       inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
-        modules = [ module ];
+        modules = [
+          module
+          # Each host describes itself (interfaces, services) for the diagram
+          # in meta/topology.nix.
+          inputs.nix-topology.nixosModules.default
+        ];
       }
     );
 
