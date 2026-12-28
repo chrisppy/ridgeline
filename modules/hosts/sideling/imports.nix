@@ -16,10 +16,12 @@
       home-assistant
       jellyfin
       mealie
+      mealie-mcp
       ntfy
       nixarr
       ntfy-alerts
       opengym
+      plated
       pressbox
       zwave
     ];

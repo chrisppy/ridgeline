@@ -57,6 +57,13 @@ tag  = "v{version}"
 type = "fetch"
 url  = "github:DuarteSantos8/openGym"
 
+# An MCP server for Mealie (sideling), at its newest release; its versions
+# follow Mealie's. Built from the source in features/mealie-mcp.nix.
+[inputs.better-mealie-mcp]
+tag  = "v{version}"
+type = "fetch"
+url  = "github:djwmarcx/better-mealie-mcp"
+
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 
@@ -65,6 +72,11 @@ url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 [inputs.nix-wrapper-modules]
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
+
+# The Plate by Plate food log server (sideling). Pins with tack and isn't
+# recomposable, so nothing to follow, and the red-oxide Cachix has it prebuilt.
+[inputs.plate-by-plate]
+url = "github:red-oxide/plate-by-plate"
 
 # Pins with tack and isn't recomposable, so nothing to follow.
 [inputs.pressbox]
