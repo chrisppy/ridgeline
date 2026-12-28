@@ -108,9 +108,9 @@
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "5a6bc617fd9c36b1486d394ae749e939331e607e",
-    "narHash": "sha256-QYEMPrXnf0k4OXQ1hYnJXtGs4tNmgmziTZfw1UUWDQ0=",
-    "lastModified": 1798329812
+    "rev": "41a29838c88faa2963b6a9d5d78f97feb0ef247a",
+    "narHash": "sha256-jwev15gp46FYjUh5Br4akkEdukoKUhx5G9E5nLhM0Wg=",
+    "lastModified": 1798416683
   },
   "nix-wrapper-modules": {
     "type": "github",
@@ -125,9 +125,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
-    "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
-    "lastModified": 1797992934,
+    "rev": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+    "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
+    "lastModified": 1798352418,
     "public": true
   },
   "nixpkgs-unstable": {
@@ -158,9 +158,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "plate-by-plate",
-    "rev": "1573474146eac5ccdbff1e98778001075f54ca0c",
-    "narHash": "sha256-drYBd5zs4wgTykJBlOPkHo+mr3EwhWXufkvFelBXq0Q=",
-    "lastModified": 1798404949,
+    "rev": "dd9ca8a6f897314fc79823160ffac279db438dc1",
+    "narHash": "sha256-qHe+so6DUIN3RE9M8m4ZvxAbNmL5MUp95D5+B8VmVbs=",
+    "lastModified": 1798407900,
     "public": true
   },
   "pressbox": {
