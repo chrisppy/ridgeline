@@ -9,6 +9,7 @@
     "hauspanel": "github:alpacalabs-de/hauspanel",
     "linedrive": "github:red-oxide/linedrive",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
+    "nix-topology": "github:oddlama/nix-topology",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
@@ -111,6 +112,15 @@
     "rev": "41a29838c88faa2963b6a9d5d78f97feb0ef247a",
     "narHash": "sha256-jwev15gp46FYjUh5Br4akkEdukoKUhx5G9E5nLhM0Wg=",
     "lastModified": 1798416683
+  },
+  "nix-topology": {
+    "type": "github",
+    "owner": "oddlama",
+    "repo": "nix-topology",
+    "rev": "82f6a84d776777226ea86f62e38065845c90a95a",
+    "narHash": "sha256-QX/xF96EpRi31a2W7kFrSV1EFx/zlWd+q8UQM6afnGk=",
+    "lastModified": 1794868872,
+    "public": true
   },
   "nix-wrapper-modules": {
     "type": "github",
