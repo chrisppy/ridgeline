@@ -7,56 +7,56 @@
 {
   imports = [ inputs.nix-topology.flakeModule ];
 
-  # A check, so CI's flake check renders it and catches a broken diagram.
   perSystem =
     { system, ... }:
     {
+      # A check, so CI's flake check renders it and catches a broken diagram.
       checks.topology = self.topology.${system}.config.output;
-    };
 
-  perSystem.topology = {
-    # The install ISO isn't a machine on the network.
-    nixosConfigurations = removeAttrs self.nixosConfigurations [ "iso" ];
+      topology = {
+        # The install ISO isn't a machine on the network.
+        nixosConfigurations = removeAttrs self.nixosConfigurations [ "iso" ];
 
-    modules = [
-      (
-        { config, ... }:
-        let
-          inherit (config.lib.topology) mkConnection mkInternet mkRouter;
-        in
-        {
-          networks = {
-            home.name = "Home LAN";
-            tailnet = {
-              name = "Tailnet";
-              cidrv4 = "100.64.0.0/10";
-            };
-          };
-
-          nodes = {
-            internet = mkInternet { connections = mkConnection "router" "wan"; };
-
-            router = mkRouter "Router" {
-              interfaceGroups = [
-                [ "wan" ]
-                [
-                  "lan1"
-                  "lan2"
-                  "wifi"
-                ]
-              ];
-              connections = {
-                lan1 = mkConnection "blueridge" "enp4s0";
-                lan2 = mkConnection "sideling" "enp3s0";
-                wifi = mkConnection "smoky" "wifi";
+        modules = [
+          (
+            { config, ... }:
+            let
+              inherit (config.lib.topology) mkConnection mkInternet mkRouter;
+            in
+            {
+              networks = {
+                home.name = "Home LAN";
+                tailnet = {
+                  name = "Tailnet";
+                  cidrv4 = "100.64.0.0/10";
+                };
               };
-              # Where the home network starts; the hosts pick it up from
-              # their connections.
-              interfaces.lan1.network = "home";
-            };
-          };
-        }
-      )
-    ];
-  };
+
+              nodes = {
+                internet = mkInternet { connections = mkConnection "router" "wan"; };
+
+                router = mkRouter "Router" {
+                  interfaceGroups = [
+                    [ "wan" ]
+                    [
+                      "lan1"
+                      "lan2"
+                      "wifi"
+                    ]
+                  ];
+                  connections = {
+                    lan1 = mkConnection "blueridge" "enp4s0";
+                    lan2 = mkConnection "sideling" "enp3s0";
+                    wifi = mkConnection "smoky" "wifi";
+                  };
+                  # Where the home network starts; the hosts pick it up from
+                  # their connections.
+                  interfaces.lan1.network = "home";
+                };
+              };
+            }
+          )
+        ];
+      };
+    };
 }
