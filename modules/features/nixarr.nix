@@ -94,7 +94,9 @@ in
 
       # ProtonVPN forwards a port per session, and only while it's asked again
       # every minute over NAT-PMP. Keep it mapped, and Transmission's peer port
-      # in step, from inside the VPN namespace.
+      # in step, from inside the VPN namespace. The namespace's firewall drops
+      # incoming connections except on ports fixed at build time, so open this
+      # one there too, in a chain of its own.
       systemd.services.protonvpn-port-forward = {
         description = "Keep ProtonVPN's forwarded port and Transmission's peer port in step";
         after = [ "transmission.service" ];
@@ -105,12 +107,17 @@ in
           vpnNamespace = "wg";
         };
         path = [
+          pkgs.iptables
           pkgs.libnatpmp
           pkgs.transmission_4
           pkgs.gnugrep
           pkgs.coreutils
         ];
         script = ''
+          iptables -w -N proton-peer 2>/dev/null || iptables -w -F proton-peer
+          iptables -w -C INPUT -i wg0 -j proton-peer 2>/dev/null \
+            || iptables -w -A INPUT -i wg0 -j proton-peer
+
           last=""
           while true; do
             natpmpc -a 1 0 udp 60 -g ${protonGateway} >/dev/null
@@ -121,6 +128,9 @@ in
               exit 1
             fi
             if [ "$port" != "$last" ]; then
+              iptables -w -F proton-peer
+              iptables -w -A proton-peer -p tcp --dport "$port" -j ACCEPT
+              iptables -w -A proton-peer -p udp --dport "$port" -j ACCEPT
               transmission-remote ${namespace}:${toString cfg.transmission.uiPort} --port "$port"
               echo "forwarded port: $port"
               last=$port
