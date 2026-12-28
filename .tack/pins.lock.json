@@ -10,6 +10,7 @@
     "linedrive": "github:red-oxide/linedrive",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
+    "nixarr": "github:rasmus-kirk/nixarr",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
     "opengym": "github:DuarteSantos8/openGym",
@@ -119,6 +120,15 @@
     "rev": "7689a824420d36f24e1c1c444951486f3cbd14ef",
     "narHash": "sha256-bdUSluiFW641w+kz+KPA7kbCQJuRvoRh4zcdx2WLr+4=",
     "lastModified": 1798166264,
+    "public": true
+  },
+  "nixarr": {
+    "type": "github",
+    "owner": "rasmus-kirk",
+    "repo": "nixarr",
+    "rev": "8bbadb5c4ccb3e06ce58b8517997c7633db7a51d",
+    "narHash": "sha256-EYipnmyn3N5VxWUHv4S+xIUsPpXIcX2vTW5LyhNEUhc=",
+    "lastModified": 1795431942,
     "public": true
   },
   "nixpkgs": {

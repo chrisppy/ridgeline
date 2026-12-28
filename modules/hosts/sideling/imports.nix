@@ -18,6 +18,7 @@
       mealie
       mealie-mcp
       ntfy
+      nixarr
       ntfy-alerts
       opengym
       plated

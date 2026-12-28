@@ -45,6 +45,10 @@ in
         ntfy_alerts_token = { };
       };
 
+      # Folders it makes in the library group-writable, so Sonarr and Radarr
+      # (the media group on sideling) can add to them.
+      systemd.services.linedrive.serviceConfig.UMask = "0002";
+
       services.linedrive = {
         enable = true;
         # As the owner, so files written over NFS to sideling carry the same
