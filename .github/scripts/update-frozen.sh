@@ -11,6 +11,7 @@ min_days=7
 lock=.tack/pins.lock.json
 : >"$summary"
 
+# shellcheck disable=SC2016 # Nix's ${n}, not the shell's
 mapfile -t pins < <(nix eval --json --impure --expr '
   let pins = (builtins.fromTOML (builtins.readFile ./.tack/pins.toml)).inputs;
   in builtins.filter (n: pins.${n} ? frozen) (builtins.attrNames pins)' | jq -r '.[]')
