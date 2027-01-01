@@ -20,12 +20,15 @@ _: {
       # A boot only counts as good once the host can be reached again. If
       # either of these fails, the entry isn't marked good, and it loses a try
       # on every reboot until one of them starts.
-      systemd.services = lib.genAttrs (
-        lib.optional config.services.openssh.enable "sshd"
-        ++ lib.optional config.services.tailscale.enable "tailscaled"
-      ) (_: {
-        before = [ "boot-complete.target" ];
-        requiredBy = [ "boot-complete.target" ];
-      });
+      systemd.services =
+        lib.genAttrs
+          (
+            lib.optional config.services.openssh.enable "sshd"
+            ++ lib.optional config.services.tailscale.enable "tailscaled"
+          )
+          (_: {
+            before = [ "boot-complete.target" ];
+            requiredBy = [ "boot-complete.target" ];
+          });
     };
 }
