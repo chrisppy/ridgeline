@@ -1,6 +1,6 @@
 { config, inputs, ... }:
 let
-  inherit (config.flake.lib) mkDomain mkVHost;
+  inherit (config.flake.lib) mkDomain mkVHost sopsFile;
   name = "meals";
 in
 {
@@ -13,7 +13,7 @@ in
       imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/mealie.nix" ];
 
       sops = {
-        secrets.mealie_secret_key = { };
+        secrets.mealie_secret_key.sopsFile = sopsFile "sideling/mealie.yaml";
         templates."mealie-env" = {
           content = ''
             SECRET_KEY=${config.sops.placeholder.mealie_secret_key}

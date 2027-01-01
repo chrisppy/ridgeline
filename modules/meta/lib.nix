@@ -1,9 +1,14 @@
-_: {
+{ inputs, ... }:
+{
   flake.lib = rec {
     baseDomain = "palmerlife.online";
 
     # mkDomain "meals" => "meals.palmerlife.online"
     mkDomain = name: "${name}.${baseDomain}";
+
+    # sopsFile "sideling/mealie.yaml" => that file in secrets/. The folder is
+    # the hosts that can decrypt it (.sops.yaml).
+    sopsFile = file: inputs.self + "/secrets/${file}";
 
     # Caddy's certificate for a palmerlife.online name, by DNS challenge.
     caddyTls = ''

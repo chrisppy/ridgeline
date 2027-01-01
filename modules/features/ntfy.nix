@@ -1,7 +1,7 @@
 { config, ... }:
 let
   inherit (config.flake.meta.owner) username;
-  inherit (config.flake.lib) mkDomain mkVHost;
+  inherit (config.flake.lib) mkDomain mkVHost sopsFile;
   name = "ntfy";
   port = 2586;
 in
@@ -12,9 +12,9 @@ in
       sops = {
         secrets = {
           # bcrypt hash from `ntfy user hash`
-          ntfy_password_hash = { };
+          ntfy_password_hash.sopsFile = sopsFile "sideling/ntfy.yaml";
           # token from `ntfy token generate` (used by ntfy-alerts)
-          ntfy_alerts_token = { };
+          ntfy_alerts_token.sopsFile = sopsFile "alerts/ntfy.yaml";
         };
         templates."ntfy-env" = {
           content = ''

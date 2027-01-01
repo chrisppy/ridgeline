@@ -5,7 +5,7 @@ in
 {
   # `ridgeline-install HOST`: installs a host from the ISO in one go. It
   # partitions and mounts the host's disko layout, runs nixos-install, puts
-  # the owner's sops age key in place (secrets fail to decrypt without it)
+  # the host's sops age key in place (secrets fail to decrypt without it)
   # and clones ridgeline into ~/code/ridgeline. Only for hosts with a disko
   # layout; a new machine needs its modules/hosts/<name>/ committed first
   # (see the README).
@@ -31,8 +31,8 @@ in
             Wipes HOST's disks (from its disko layout), installs HOST from
             ridgeline, copies the sops age key in and clones the repo.
 
-              --key FILE  the age key (~/.config/sops/age/keys.txt on another
-                          host); asked for when not given
+              --key FILE  HOST's own age key (from age-keygen; each host has a
+                          different one); asked for when not given
               --yes       don't ask before wiping the disks
               HOST        asked for when not given
 
@@ -110,7 +110,7 @@ in
 
             if [[ -z $key ]]; then
               echo
-              echo "The sops age key (keys.txt) lets the new system decrypt its secrets."
+              echo "$host's sops age key lets the new system decrypt its secrets."
               read -rp "Path to it, or Enter to skip: " key
             fi
             if [[ -n $key && ! -f $key ]]; then
@@ -118,16 +118,18 @@ in
               exit 1
             fi
 
+            # Where this host looks for it (modules/features/sops.nix).
+            key_file=$(nix eval --raw "$flake#nixosConfigurations.$host.config.sops.age.keyFile")
+
             echo
             echo "==> Partitioning and mounting"
             disko --mode destroy,format,mount --yes-wipe-all-disks --flake "$flake#$host"
 
             # Before nixos-install, so its activation can decrypt the
-            # secrets; chowned once the user exists.
-            age_dir=/mnt/home/$user/.config/sops/age
+            # secrets. Root-only.
             if [[ -n $key ]]; then
-              install -d -m 700 "$age_dir"
-              install -m 600 "$key" "$age_dir/keys.txt"
+              install -d -m 700 "/mnt$(dirname "$key_file")"
+              install -m 400 "$key" "/mnt$key_file"
             fi
 
             echo "==> Installing $host"
@@ -143,8 +145,9 @@ in
             echo
             echo "$host is installed. Remove the ISO and reboot."
             if [[ -z $key ]]; then
-              echo "Without the age key its secrets won't decrypt: put keys.txt in"
-              echo "/home/$user/.config/sops/age/ and run \`just switch\`."
+              echo "Without the age key its secrets won't decrypt, the login password"
+              echo "included. Before rebooting, put it at /mnt$key_file,"
+              echo "owned by root with mode 400."
             fi
           '';
         })

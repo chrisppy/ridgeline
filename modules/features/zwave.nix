@@ -1,6 +1,7 @@
 { config, ... }:
 let
   inherit (config.flake.meta.owner) username;
+  inherit (config.flake.lib) sopsFile;
 in
 {
   flake.modules.nixos.zwave =
@@ -26,10 +27,10 @@ in
       ];
       sops = {
         secrets = {
-          zwave-s0-legacy = { };
-          zwave-s2-unauthenticated = { };
-          zwave-s2-authenticated = { };
-          zwave-s2-access-control = { };
+          zwave-s0-legacy.sopsFile = sopsFile "sideling/zwave.yaml";
+          zwave-s2-unauthenticated.sopsFile = sopsFile "sideling/zwave.yaml";
+          zwave-s2-authenticated.sopsFile = sopsFile "sideling/zwave.yaml";
+          zwave-s2-access-control.sopsFile = sopsFile "sideling/zwave.yaml";
         };
         templates.${cfgFile} = {
           mode = "0400";

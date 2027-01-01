@@ -1,6 +1,7 @@
 { config, ... }:
 let
   inherit (config.flake.meta) owner;
+  inherit (config.flake.lib) sopsFile;
 in
 {
   flake = {
@@ -18,7 +19,10 @@ in
           # switch, so `passwd` can't drift from the config. The hash is a
           # sops secret, decrypted before users are set up. (The ISO, which
           # has no sops key, opts out in modules/hosts/iso/host.nix.)
-          sops.secrets.user_password_hash.neededForUsers = true;
+          sops.secrets.user_password_hash = {
+            sopsFile = sopsFile "common/user.yaml";
+            neededForUsers = true;
+          };
           users.mutableUsers = false;
 
           users.users.${owner.username} = {

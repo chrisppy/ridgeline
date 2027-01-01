@@ -1,24 +1,55 @@
-# Create ssh key
-# ssh-keygen -t ed25519 -C "your_email@example.com"
+# Who can open which secrets. One folder per set of hosts, one file per
+# service in it, so a host can only decrypt what it uses.
 #
-# Make a user key
-# mkdir -p ~/.config/sops/age
-# ssh-to-age -private-key -i ~/.ssh/id_ed25519 > ~/.config/sops/age/keys.txt
+# Host keys: made with `age-keygen -o <host>-keys.txt`, kept root-only on the
+# host (modules/features/sops.nix) and in Bitwarden. Never the same key on two
+# hosts.
 #
-# Display the user public key:
-# age-keygen -y ~/.config/sops/age/keys.txt
+# Personal keys, on every file, to edit secrets without a host's key:
+#   chris         the YubiKey. `age-plugin-yubikey` makes the key and prints
+#                 its recipient; `age-plugin-yubikey --identity` goes in
+#                 ~/.config/sops/age/keys.txt (not a secret: it only works
+#                 with the YubiKey). If it can't reach the YubiKey, free it
+#                 from the agent with `pkill -HUP yubikey-agent`.
+#   chris_backup  an ordinary age key kept only in Bitwarden, in case the
+#                 YubiKey is lost.
 #
-# Add secrets
-# sops secrets/secrets.yaml
+# Create or edit a file:
+#   sops secrets/sideling/mealie.yaml
 #
-# Rekey secrets.yaml after editing recipients in .sops.yaml:
-# sops updatekeys secrets/secrets.yaml
+# After changing recipients here, re-encrypt the files they apply to:
+#   sops updatekeys secrets/sideling/mealie.yaml
 keys:
-  - &blueridge age1hfxd5d50s5c4sle9p93m6f86eh8lk7h3g2yxvd20thpf8kq4qgnsux86dw
-  - &sideling age1vfatm4a0tdvl063tqgsj55dhuqcnjfmvcd8aa5mfrs3hfpsexu7qg95yak
+  - &chris REPLACE-WITH-YUBIKEY-RECIPIENT
+  - &chris_backup REPLACE-WITH-BACKUP-PUBLIC-KEY
+  - &smoky REPLACE-WITH-SMOKY-PUBLIC-KEY
+  - &blueridge REPLACE-WITH-BLUERIDGE-PUBLIC-KEY
+  - &sideling REPLACE-WITH-SIDELING-PUBLIC-KEY
 creation_rules:
-  - path_regex: secrets/secrets.yaml$
+  - path_regex: secrets/common/[^/]+\.yaml$
     key_groups:
       - age:
+          - *chris
+          - *chris_backup
+          - *smoky
           - *blueridge
+          - *sideling
+  - path_regex: secrets/alerts/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *chris
+          - *chris_backup
+          - *blueridge
+          - *sideling
+  - path_regex: secrets/blueridge/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *chris
+          - *chris_backup
+          - *blueridge
+  - path_regex: secrets/sideling/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *chris
+          - *chris_backup
           - *sideling

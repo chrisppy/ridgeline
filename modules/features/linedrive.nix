@@ -5,7 +5,7 @@
 { config, inputs, ... }:
 let
   owner = config.flake.meta.owner.username;
-  inherit (config.flake.lib) mkDomain;
+  inherit (config.flake.lib) mkDomain sopsFile;
 in
 {
   flake.modules.nixos.linedrive =
@@ -39,10 +39,10 @@ in
       imports = [ inputs.linedrive.nixosModules.default ];
 
       sops.secrets = {
-        linedrive_omdb_key = { };
-        linedrive_opensubtitles_key = { };
-        makemkv_key = { };
-        ntfy_alerts_token = { };
+        linedrive_omdb_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
+        linedrive_opensubtitles_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
+        makemkv_key.sopsFile = sopsFile "blueridge/makemkv.yaml";
+        ntfy_alerts_token.sopsFile = sopsFile "alerts/ntfy.yaml";
       };
 
       services.linedrive = {
