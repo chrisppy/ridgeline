@@ -21,6 +21,6 @@ _: {
       "QT_FONT_DPI"
       "80"
     ];
-    # userCfg and systemCfg are in ./config.nix.
+    # userCfg (twinight colors) is in ./colors.nix.
   };
 }
