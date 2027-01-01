@@ -34,44 +34,54 @@ in
               content = {
                 type = "swap";
                 discardPolicy = "both";
+                # A new random key every boot, so nothing in swap can be read
+                # after power-off. It also means no hibernation.
+                randomEncryption = true;
               };
             };
             root = {
               size = "100%";
               content = {
-                type = "btrfs";
-                extraArgs = [
-                  "-f"
-                  "-L"
-                  "smoky"
-                ];
-                subvolumes =
-                  let
-                    mountOptions = [
-                      "compress=zstd"
-                      "noatime"
-                    ];
-                  in
-                  {
-                    "@nix" = {
-                      mountpoint = "/nix";
-                      inherit mountOptions;
+                type = "luks";
+                name = "cryptroot";
+                # The installer asks for the passphrase, and so does every
+                # boot. TRIM shows which blocks are free, not what's in them.
+                settings.allowDiscards = true;
+                content = {
+                  type = "btrfs";
+                  extraArgs = [
+                    "-f"
+                    "-L"
+                    "smoky"
+                  ];
+                  subvolumes =
+                    let
+                      mountOptions = [
+                        "compress=zstd"
+                        "noatime"
+                      ];
+                    in
+                    {
+                      "@nix" = {
+                        mountpoint = "/nix";
+                        inherit mountOptions;
+                      };
+                      "@persist" = {
+                        mountpoint = "/persist";
+                        inherit mountOptions;
+                      };
+                      "@home" = {
+                        mountpoint = "/home";
+                        inherit mountOptions;
+                      };
+                      # Kept out of @home, so it's not in /home's snapshots;
+                      # features/preservation.nix empties old entries.
+                      "@cache" = {
+                        mountpoint = "/home/${username}/.cache";
+                        inherit mountOptions;
+                      };
                     };
-                    "@persist" = {
-                      mountpoint = "/persist";
-                      inherit mountOptions;
-                    };
-                    "@home" = {
-                      mountpoint = "/home";
-                      inherit mountOptions;
-                    };
-                    # Kept out of @home, so it's not in /home's snapshots;
-                    # features/preservation.nix empties old entries.
-                    "@cache" = {
-                      mountpoint = "/home/${username}/.cache";
-                      inherit mountOptions;
-                    };
-                  };
+                };
               };
             };
           };
