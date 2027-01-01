@@ -1,6 +1,6 @@
 { config, inputs, ... }:
 let
-  inherit (config.flake.lib) mkVHost sopsFile;
+  inherit (config.flake.lib) mkVHost mkSecret;
   port = 8480;
 in
 {
@@ -15,13 +15,11 @@ in
 
       sops.secrets = {
         # What assistants and the app send: `openssl rand -hex 32`.
-        plated_client_token = {
-          sopsFile = sopsFile "plated.yaml";
+        plated_client_token = mkSecret "plated" "client_token" // {
           restartUnits = [ "plated.service" ];
         };
         # From Mealie: Profile -> Manage API Tokens. It only reads recipes.
-        plated_mealie_token = {
-          sopsFile = sopsFile "plated.yaml";
+        plated_mealie_token = mkSecret "plated" "mealie_token" // {
           restartUnits = [ "plated.service" ];
         };
       };

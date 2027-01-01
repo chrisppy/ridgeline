@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.lib) sopsFile;
+  inherit (config.flake.lib) mkSecret;
 in
 {
   flake.modules.nixos.caddy =
@@ -10,7 +10,7 @@ in
       ...
     }:
     {
-      sops.secrets.cloudflare-api-token.sopsFile = sopsFile "caddy.yaml";
+      sops.secrets.cloudflare-api-token = mkSecret "caddy" "cloudflare-api-token";
 
       services.caddy = {
         enable = true;

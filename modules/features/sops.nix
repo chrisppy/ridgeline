@@ -13,7 +13,7 @@
           ssh-to-age
         ];
 
-        # Each secret names its own file (flake.lib.sopsFile); there is no
+        # Each secret names its own file (flake.lib.mkSecret); there is no
         # default, so one that doesn't fails to evaluate.
         #
         # The host's key is root-only, so programs running as the owner can't

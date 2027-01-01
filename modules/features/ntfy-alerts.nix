@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.lib) mkDomain sopsFile;
+  inherit (config.flake.lib) mkDomain mkSecret;
 in
 {
   # Push host alerts to ntfy: ZFS (ZED) events, failed systemd services,
@@ -83,7 +83,7 @@ in
     lib.mkMerge [
       {
         sops = {
-          secrets.ntfy_alerts_token.sopsFile = sopsFile "ntfy-alerts.yaml";
+          secrets.ntfy_alerts_token = mkSecret "ntfy-alerts" "token";
           templates."ntfy-alerts-env".content = ''
             NTFY_TOKEN=${token}
           '';
