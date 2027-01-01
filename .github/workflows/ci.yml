@@ -142,8 +142,11 @@ jobs:
   promote:
     name: promote ${{ matrix.host }}
     needs: [check, build]
-    # One host failing to build doesn't hold up the others.
-    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name != 'pull_request' }}
+    # One host failing to build doesn't hold up the others. Only master is
+    # promoted: a run dispatched on another branch builds it but mustn't move
+    # tested-<host>, or autoupgrade would switch hosts to that branch.
+    # (workflow_run runs always check out master, so they pass this too.)
+    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
