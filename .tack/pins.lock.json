@@ -39,9 +39,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "2761b0fb6c86a307fd3b72da00a626dd4edd6c90",
-    "narHash": "sha256-935q53O9JV3ukNlayrzH+a4JFKRnb7d9dJJNgk9I+ME=",
-    "lastModified": 1798705323,
+    "rev": "458f3f8130b6175659cf45263585900dffe0b236",
+    "narHash": "sha256-2smQzFhvhGMjY5wpuAtKbOlmnTkPNlbeMGTRFWiX01k=",
+    "lastModified": 1798793121,
     "public": true
   },
   "constructcraft-flake": {
@@ -108,9 +108,9 @@
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "d118ea304fe4beb8e05765103d2f9ba33d2116b1",
-    "narHash": "sha256-4JNTeWNYSxg7GHWCiPCZmdV4fw76Z2l+wdiuK0douDs=",
-    "lastModified": 1798675750
+    "rev": "8de65041e84a54c7c871774fbcf72e275a21388b",
+    "narHash": "sha256-8VcSej6Yh72AX8fUjkXnYyMHCPHenraSAbArOhpwH9M=",
+    "lastModified": 1798761758
   },
   "nix-wrapper-modules": {
     "type": "github",
@@ -125,9 +125,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
-    "narHash": "sha256-uL+VwtefSFGHFkQv2/jqwzHQB7WsnK2KZAVAA5dggV8=",
-    "lastModified": 1798627441,
+    "rev": "32495c760d5d963a175b0048d9447612acc3574f",
+    "narHash": "sha256-nQAwnpTmcUIDa69zhFZA75nCjxIBDa08l4Eq1ZQAhQ0=",
+    "lastModified": 1798703951,
     "public": true
   },
   "nixpkgs-unstable": {
@@ -176,9 +176,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "rebar",
-    "rev": "415facdcd96edf040c2658d90797a50d3f3c2fff",
-    "narHash": "sha256-qHtv1K37/uvqK+NTrMhRnWvdLu1qVOYDmvapvycTXk4=",
-    "lastModified": 1798690001,
+    "rev": "035b5b41b68802c6182f5b7936805fcdaa862a60",
+    "narHash": "sha256-fc2f9HF0859siSzOm14FXNd5YYiR0llpTCmMjIliL4I=",
+    "lastModified": 1798777510,
     "public": true
   },
   "sops-nix": {
