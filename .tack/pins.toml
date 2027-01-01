@@ -4,6 +4,11 @@
 # `follows` reaches a pin's flake inputs, and the .tack pins of a project
 # marked `[tack] recomposable = true`. A project that pins with tack without
 # being recomposable keeps its own pins (tack traces a note on eval).
+#
+# `frozen` pins are small projects outside nixpkgs and red-oxide. The nightly
+# update skips them, and a weekly workflow opens a pull request for versions
+# at least 7 days old, so nobody else's release runs here unread. To take one
+# sooner: `just update-input opengym`.
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-26.11"
@@ -15,9 +20,10 @@ url = "github:NixOS/nixpkgs/nixos-unstable"
 [inputs.twinight]
 url = "github:red-oxide/twinight"
 
+# Pins with tack and isn't recomposable, so nothing to follow, and the
+# red-oxide Cachix has it (Quickshell included) prebuilt with its own pins.
 [inputs.birdland]
-follows = { devfmt = "devfmt", nixpkgs = "nixpkgs", twinight = "twinight" }
-url     = "github:red-oxide/birdland"
+url = "github:red-oxide/birdland"
 
 [inputs.devfmt]
 follows = { nixpkgs = "nixpkgs" }
@@ -27,25 +33,51 @@ url     = "github:red-oxide/devfmt"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/disko"
 
-# Automatic Ripping Machine, natively (blueridge).
-[inputs.arm-flake]
-follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
-url     = "github:chrisppy/arm-flake"
+# Rips discs for Jellyfin (blueridge). Pins with tack and isn't recomposable,
+# so nothing to follow, and the red-oxide Cachix has it prebuilt.
+[inputs.linedrive]
+url = "github:red-oxide/linedrive"
 
+# Pins with tack and isn't recomposable, so nothing to follow, and the
+# red-oxide Cachix has FreeCAD prebuilt with its own nixpkgs; following ours
+# would mean compiling it here.
 [inputs.freecad-flake]
-follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
-url     = "github:chrisppy/freecad-flake"
+url = "github:chrisppy/freecad-flake"
+
+# ConstructCraft (BIM), which isn't in nixpkgs. Keeps its own nixpkgs so the
+# red-oxide Cachix has it prebuilt; it takes a long time to compile.
+[inputs.constructcraft-flake]
+follows = { devfmt = "devfmt" }
+url     = "github:chrisppy/constructcraft-flake"
 
 # HausPanel, a Home Assistant integration (wall, phone and security panels),
 # at its newest release. Installed as a custom component on sideling
 # (features/home-assistant/hauspanel.nix).
 [inputs.hauspanel]
-tag  = "v{version}"
-type = "fetch"
-url  = "github:alpacalabs-de/hauspanel"
+frozen = true
+tag    = "v{version}"
+type   = "fetch"
+url    = "github:alpacalabs-de/hauspanel"
+
+# openGym, a workout and body-weight tracker (sideling), at its newest
+# release. Its NixOS module is imported from the source (features/opengym.nix).
+[inputs.opengym]
+frozen = true
+tag    = "v{version}"
+type   = "fetch"
+url    = "github:DuarteSantos8/openGym"
+
+# An MCP server for Mealie (sideling), at its newest release; its versions
+# follow Mealie's. Built from the source in features/mealie-mcp.nix.
+[inputs.better-mealie-mcp]
+frozen = true
+tag    = "v{version}"
+type   = "fetch"
+url    = "github:djwmarcx/better-mealie-mcp"
 
 [inputs.niri-nix]
-url = "git+https://codeberg.org/BANanaD3V/niri-nix"
+frozen = true
+url    = "git+https://codeberg.org/BANanaD3V/niri-nix"
 
 # Programs configured by wrapping them (kitty, fish, starship), instead of
 # Home Manager writing their config files.
@@ -53,13 +85,18 @@ url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
 
+# The Plate by Plate food log server (sideling). Pins with tack and isn't
+# recomposable, so nothing to follow, and the red-oxide Cachix has it prebuilt.
+[inputs.plate-by-plate]
+url = "github:red-oxide/plate-by-plate"
+
 # Ephemeral roots: binds and symlinks state back from /persist.
 [inputs.preservation]
 url = "github:nix-community/preservation"
 
+# Pins with tack and isn't recomposable, so nothing to follow.
 [inputs.pressbox]
-follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
-url     = "github:red-oxide/pressbox"
+url = "github:red-oxide/pressbox"
 
 # The tack CLI; nixpkgs only packages 1.0.x. Keeps its own nixpkgs so
 # cache.manic.systems has it prebuilt.

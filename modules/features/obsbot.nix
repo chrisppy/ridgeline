@@ -8,6 +8,11 @@ _: {
   # Plain webcam, no AI framing or gestures:
   #   obsbotctl set ai_mode off
   #   obsbotctl set gesture_control off
+  #
+  # The plain UVC controls (focus, exposure, white balance, zoom) are in
+  # cameractrls, a GUI that also previews, and v4l2-ctl (v4l-utils); list the
+  # formats with `v4l2-ctl --list-formats-ext` to pick MJPEG 4K or 1080p60 in
+  # OBS.
   flake.modules.nixos.obsbot =
     { pkgs, ... }:
     let
@@ -47,6 +52,10 @@ _: {
       };
     in
     {
-      environment.systemPackages = [ obsbotctl ];
+      environment.systemPackages = [
+        obsbotctl
+        pkgs.cameractrls-gtk4
+        pkgs.v4l-utils
+      ];
     };
 }

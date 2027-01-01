@@ -2,13 +2,15 @@
 {
   configurations.nixos.blueridge.module = {
     imports = with config.flake.modules.nixos; [
-      arm
       autoupgrade
-      caddy
+      bitwarden
       design
       greetd
       intel-arc
+      ios-simulator
       libation
+      linedrive
+      logitech
       media
       niri
       ntfy-alerts
@@ -16,6 +18,7 @@
       obsbot
       plymouth
       protonmail
+      scarlett
       uefi
       zswap
     ];

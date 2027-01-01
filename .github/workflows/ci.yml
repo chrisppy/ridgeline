@@ -1,10 +1,13 @@
 name: CI
 
 # Checks the flake (every output evaluating, and devfmt's treefmt
-# formatting and lints) and builds every host. On master, each host that
-# builds is promoted to its own `tested-<host>` branch, which is what
-# system.autoUpgrade pulls from, so a broken pin update never reaches a
-# machine.
+# formatting and lints) and builds every host. On master, once the check
+# passes, each host that builds is promoted to its own `tested-<host>`
+# branch, which is what system.autoUpgrade pulls from, so a broken pin update
+# never reaches a machine.
+#
+# Actions are pinned to commits, so a moved tag can't change what runs here.
+# Dependabot updates them (.github/dependabot.yml).
 
 on:
   push:
@@ -31,16 +34,16 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes pipe-operators
 
       - name: Set up Cachix
-        uses: cachix/cachix-action@v16
+        uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
         with:
           name: red-oxide
           skipPush: true
@@ -63,11 +66,88 @@ jobs:
                 nix build --print-build-logs --no-link ".#checks.$system.\"$check\""
               done
 
+  # Which hosts to build. All of them on master, as that is what the machines
+  # get. On a pull request, only those its files can change: one host's folder
+  # is only that host, and docs and workflows are none. The flake check above
+  # evaluates every host whatever this says.
+  scope:
+    name: pick hosts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      hosts: ${{ steps.pick.outputs.hosts }}
+    steps:
+      - name: Pick the hosts to build
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          all='["sideling","blueridge","smoky"]'
+          if [ -z "$PR" ]; then
+            hosts=$all
+          else
+            hosts=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+              --jq '.[] | .filename, (.previous_filename // empty)' \
+              | jq -Rnc --argjson all "$all" '
+                  [inputs
+                    | if test("^(README\\.md|LICENSE|justfile|\\.gitignore|\\.envrc|\\.sops\\.yaml|\\.github/.*)$") then empty
+                      elif test("^modules/hosts/[^/]+/") then split("/")[2]
+                      else $all[] end]
+                  | unique as $touched
+                  | $all | map(select(. as $host | $touched | index($host)))')
+          fi
+          echo "Building: $hosts"
+          echo "hosts=$hosts" >> "$GITHUB_OUTPUT"
+
   build:
     name: build ${{ matrix.host }}
+    needs: scope
+    if: needs.scope.outputs.hosts != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        host: ${{ fromJSON(needs.scope.outputs.hosts) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes pipe-operators
+
+      - name: Set up Cachix
+        uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
+        with:
+          name: red-oxide
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: ${{ github.event_name == 'pull_request' }}
+
+      # Carry on past a failure: whatever else was being built still gets to
+      # the cache (from master), rather than being built again next time.
+      - name: Build ${{ matrix.host }}
+        run: >-
+          nix build --print-build-logs --no-link --keep-going
+          .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel
+
+  # Apart from the builds, so that nothing but this job, which runs no
+  # third-party code, can write to the repository.
+  promote:
+    name: promote ${{ matrix.host }}
+    needs: [check, build]
+    # One host failing to build doesn't hold up the others.
+    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
     strategy:
       fail-fast: false
@@ -75,32 +155,24 @@ jobs:
         host: [sideling, blueridge, smoky]
 
     steps:
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@v1.3.1
-        with:
-          tool-cache: true
+      - name: See whether ${{ matrix.host }} was built
+        id: built
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOST: ${{ matrix.host }}
+        run: |
+          result=$(gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest" \
+            | jq -rs --arg name "build $HOST" '[.[].jobs[] | select(.name == $name)][0].conclusion')
+          echo "build $HOST: $result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
 
       - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Install Nix
-        uses: cachix/install-nix-action@v31
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes pipe-operators
-
-      - name: Set up Cachix
-        uses: cachix/cachix-action@v16
-        with:
-          name: red-oxide
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          skipPush: ${{ github.event_name == 'pull_request' }}
-
-      - name: Build ${{ matrix.host }}
-        run: >-
-          nix build --print-build-logs --no-link
-          .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel
+        if: steps.built.outputs.result == 'success'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Promote to tested-${{ matrix.host }}
-        if: github.event_name != 'pull_request'
-        run: git push --force origin "HEAD:refs/heads/tested-${{ matrix.host }}"
+        if: steps.built.outputs.result == 'success'
+        env:
+          HOST: ${{ matrix.host }}
+        run: git push --force origin "HEAD:refs/heads/tested-$HOST"

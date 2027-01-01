@@ -8,8 +8,7 @@ in
       # tailscale0 is not a trusted interface: every tailnet device
       # (phones, anything shared in) would reach every port on every
       # host. Services meant for the tailnet open their own ports with
-      # networking.firewall.interfaces.tailscale0 (sideling's NFS,
-      # blueridge's ARM UI).
+      # networking.firewall.interfaces.tailscale0 (sideling's NFS).
       services.tailscale =
         let
           flags = [
