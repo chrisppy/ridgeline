@@ -8,7 +8,9 @@ _: {
         };
         slices."nix-daemon".sliceConfig = {
           ManagedOOMMemoryPressure = "kill";
-          ManagedOOMMemoryPressureLimit = "95%";
+          # Below the desktops' 80% for user sessions (pc, below), so under
+          # memory pressure a build is killed before an app you're using.
+          ManagedOOMMemoryPressureLimit = "60%";
         };
       };
     };
