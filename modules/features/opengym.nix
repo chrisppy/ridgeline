@@ -53,10 +53,11 @@ in
         # A profile is the only way in; guest mode keeps everything in the
         # browser, out of the server and its backups.
         allowGuest = false;
+        # Anyone on the LAN or the tailnet can reach it, so new profiles need
+        # an invite code from the admin dashboard.
+        inviteOnly = true;
         environment = {
           # The first profile made on this empty instance becomes its admin.
-          # It's tailnet-only, so signup stays open; inviteOnly = true would
-          # require invite codes from the admin dashboard.
           FIRST_USER_ADMIN = "1";
           # Only Caddy, on this host, talks to the API; trust the
           # X-Forwarded-For it adds for the sign-in rate limits.

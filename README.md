@@ -67,7 +67,10 @@ Inputs are pinned with [tack](https://github.com/manic-systems/tack) in
 - `just` lists the other recipes: `switch`, `build <host>`, `upgrade` (pull
   `tested-<host>` now), `check`, `fmt`.
 - The "Update tack pins" workflow does that daily and commits the lock; CI then
-  promotes each host that builds to `tested-<host>` for autoUpgrade.
+  promotes each host that builds to `tested-<host>` for autoUpgrade, once the
+  flake check passes.
+- Small third-party pins are `frozen`: the daily update skips them. "Update
+  frozen pins" opens a pull request each week for versions at least 7 days old.
 - `.tack/default.nix` is tack's resolver, vendored under EUPL-1.2.
 
 ## Key inputs

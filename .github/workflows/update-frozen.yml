@@ -1,0 +1,80 @@
+name: Update frozen pins
+
+# Small third-party projects are `frozen` in .tack/pins.toml, so the daily
+# update skips them. Once a week this opens (or updates) a pull request for
+# those with a version at least 7 days old. Read what changed before merging:
+# it runs on the hosts after that.
+#
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests". CI doesn't start by itself on a pull request opened
+# with GITHUB_TOKEN: close and reopen it to run CI.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-frozen
+  cancel-in-progress: false
+
+jobs:
+  update-frozen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes pipe-operators
+
+      # Only pulls, so this needs no token.
+      - name: Set up Cachix
+        uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
+        with:
+          name: red-oxide
+          skipPush: true
+
+      - name: Update the pins that are old enough
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/update-frozen.sh "$RUNNER_TEMP/summary.md"
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- .tack; then
+            echo "Nothing to propose."
+            exit 0
+          fi
+          branch=chore/update-frozen-pins
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add .tack
+          git commit -m "chore(tack): update frozen pins"
+          git push --force origin "$branch"
+          {
+            echo "Read the changes before merging. Close and reopen this to run CI."
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$branch" --base master \
+              --title "chore(tack): update frozen pins" --body-file "$RUNNER_TEMP/body.md"
+          fi

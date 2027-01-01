@@ -4,7 +4,6 @@
     imports = with config.flake.modules.nixos; [
       autoupgrade
       bitwarden
-      caddy
       design
       greetd
       intel-arc

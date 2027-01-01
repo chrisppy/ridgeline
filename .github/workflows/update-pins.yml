@@ -1,6 +1,7 @@
 name: Update tack pins
 
-# Every input is a tack pin in .tack/pins.toml. Relock them daily and commit
+# Every input is a tack pin in .tack/pins.toml. Frozen ones are left alone
+# (update-frozen.yml proposes those). Relock the rest daily and commit
 # the new lock to master; CI then builds every host and only promotes the
 # ones that build to tested-<host>, which is what system.autoUpgrade pulls.
 
@@ -24,10 +25,10 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
@@ -36,7 +37,7 @@ jobs:
       # tack comes from our own cache: the first run builds it and pushes it
       # to red-oxide, later runs pull it from there.
       - name: Set up Cachix
-        uses: cachix/cachix-action@v16
+        uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
         with:
           name: red-oxide
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
