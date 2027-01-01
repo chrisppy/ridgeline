@@ -90,6 +90,10 @@ url     = "github:nix-community/nix-wrapper-modules"
 [inputs.plate-by-plate]
 url = "github:red-oxide/plate-by-plate"
 
+# Ephemeral roots: binds and symlinks state back from /persist.
+[inputs.preservation]
+url = "github:nix-community/preservation"
+
 # Pins with tack and isn't recomposable, so nothing to follow.
 [inputs.pressbox]
 url = "github:red-oxide/pressbox"
