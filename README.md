@@ -46,7 +46,7 @@ modules/
   hosts/      one folder per host: host.nix, imports.nix, disks, network, facter.json
   features/   everything a host can import, one file (or folder) per feature
   meta/       the flake's own plumbing: configurations, owner, lib, devshell
-secrets/      sops-nix encrypted secrets, one folder per set of hosts (.sops.yaml)
+secrets/      sops-nix encrypted secrets, one file per service (.sops.yaml says who can open it)
 ```
 
 Every `.nix` file under `modules/` is imported (flake-parts, via devfmt's

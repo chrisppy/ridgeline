@@ -49,9 +49,9 @@ in
         secrets = {
           # From Mealie: Profile -> Manage API Tokens. It can do whatever that
           # user can.
-          mealie_mcp_api_token.sopsFile = sopsFile "sideling/mealie.yaml";
+          mealie_mcp_api_token.sopsFile = sopsFile "mealie.yaml";
           # What MCP clients send, checked by Caddy: `openssl rand -hex 32`.
-          mealie_mcp_client_token.sopsFile = sopsFile "sideling/mealie.yaml";
+          mealie_mcp_client_token.sopsFile = sopsFile "mealie.yaml";
         };
         templates = {
           "mealie-mcp-env" = {

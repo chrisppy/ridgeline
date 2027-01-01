@@ -10,7 +10,7 @@ in
       ...
     }:
     {
-      sops.secrets.cloudflare-api-token.sopsFile = sopsFile "sideling/caddy.yaml";
+      sops.secrets.cloudflare-api-token.sopsFile = sopsFile "caddy.yaml";
 
       services.caddy = {
         enable = true;

@@ -12,9 +12,9 @@ in
       sops = {
         secrets = {
           # bcrypt hash from `ntfy user hash`
-          ntfy_password_hash.sopsFile = sopsFile "sideling/ntfy.yaml";
+          ntfy_password_hash.sopsFile = sopsFile "ntfy.yaml";
           # token from `ntfy token generate` (used by ntfy-alerts)
-          ntfy_alerts_token.sopsFile = sopsFile "alerts/ntfy.yaml";
+          ntfy_alerts_token.sopsFile = sopsFile "ntfy-alerts.yaml";
         };
         templates."ntfy-env" = {
           content = ''

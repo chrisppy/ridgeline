@@ -83,7 +83,7 @@ in
     lib.mkMerge [
       {
         sops = {
-          secrets.ntfy_alerts_token.sopsFile = sopsFile "alerts/ntfy.yaml";
+          secrets.ntfy_alerts_token.sopsFile = sopsFile "ntfy-alerts.yaml";
           templates."ntfy-alerts-env".content = ''
             NTFY_TOKEN=${token}
           '';

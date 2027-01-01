@@ -6,8 +6,8 @@
     # mkDomain "meals" => "meals.palmerlife.online"
     mkDomain = name: "${name}.${baseDomain}";
 
-    # sopsFile "sideling/mealie.yaml" => that file in secrets/. The folder is
-    # the hosts that can decrypt it (.sops.yaml).
+    # sopsFile "mealie.yaml" => that file in secrets/. .sops.yaml says which
+    # hosts can decrypt it.
     sopsFile = file: inputs.self + "/secrets/${file}";
 
     # Caddy's certificate for a palmerlife.online name, by DNS challenge.

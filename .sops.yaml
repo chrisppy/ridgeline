@@ -1,5 +1,6 @@
-# Who can open which secrets. One folder per set of hosts, one file per
-# service in it, so a host can only decrypt what it uses.
+# Who can open which secrets. One file per service, and each rule below names
+# the files its hosts can open, so a host can only decrypt what it uses. A new
+# file has to be added to a rule.
 #
 # Host keys: made with `age-keygen -o <host>-keys.txt`, kept root-only on the
 # host (modules/features/sops.nix) and in Bitwarden. Never the same key on two
@@ -15,10 +16,10 @@
 #                 YubiKey is lost.
 #
 # Create or edit a file:
-#   sops secrets/sideling/mealie.yaml
+#   sops secrets/mealie.yaml
 #
 # After changing recipients here, re-encrypt the files they apply to:
-#   sops updatekeys secrets/sideling/mealie.yaml
+#   sops updatekeys secrets/mealie.yaml
 keys:
   - &chris REPLACE-WITH-YUBIKEY-RECIPIENT
   - &chris_backup REPLACE-WITH-BACKUP-PUBLIC-KEY
@@ -26,7 +27,7 @@ keys:
   - &blueridge REPLACE-WITH-BLUERIDGE-PUBLIC-KEY
   - &sideling REPLACE-WITH-SIDELING-PUBLIC-KEY
 creation_rules:
-  - path_regex: secrets/common/[^/]+\.yaml$
+  - path_regex: secrets/user\.yaml$
     key_groups:
       - age:
           - *chris
@@ -34,20 +35,20 @@ creation_rules:
           - *smoky
           - *blueridge
           - *sideling
-  - path_regex: secrets/alerts/[^/]+\.yaml$
+  - path_regex: secrets/ntfy-alerts\.yaml$
     key_groups:
       - age:
           - *chris
           - *chris_backup
           - *blueridge
           - *sideling
-  - path_regex: secrets/blueridge/[^/]+\.yaml$
+  - path_regex: secrets/linedrive\.yaml$
     key_groups:
       - age:
           - *chris
           - *chris_backup
           - *blueridge
-  - path_regex: secrets/sideling/[^/]+\.yaml$
+  - path_regex: secrets/(caddy|mealie|ntfy|plated|zwave)\.yaml$
     key_groups:
       - age:
           - *chris

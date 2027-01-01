@@ -13,7 +13,7 @@ in
       imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/mealie.nix" ];
 
       sops = {
-        secrets.mealie_secret_key.sopsFile = sopsFile "sideling/mealie.yaml";
+        secrets.mealie_secret_key.sopsFile = sopsFile "mealie.yaml";
         templates."mealie-env" = {
           content = ''
             SECRET_KEY=${config.sops.placeholder.mealie_secret_key}

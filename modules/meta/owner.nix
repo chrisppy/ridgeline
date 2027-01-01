@@ -20,7 +20,7 @@ in
           # sops secret, decrypted before users are set up. (The ISO, which
           # has no sops key, opts out in modules/hosts/iso/host.nix.)
           sops.secrets.user_password_hash = {
-            sopsFile = sopsFile "common/user.yaml";
+            sopsFile = sopsFile "user.yaml";
             neededForUsers = true;
           };
           users.mutableUsers = false;

@@ -16,12 +16,12 @@ in
       sops.secrets = {
         # What assistants and the app send: `openssl rand -hex 32`.
         plated_client_token = {
-          sopsFile = sopsFile "sideling/plated.yaml";
+          sopsFile = sopsFile "plated.yaml";
           restartUnits = [ "plated.service" ];
         };
         # From Mealie: Profile -> Manage API Tokens. It only reads recipes.
         plated_mealie_token = {
-          sopsFile = sopsFile "sideling/plated.yaml";
+          sopsFile = sopsFile "plated.yaml";
           restartUnits = [ "plated.service" ];
         };
       };

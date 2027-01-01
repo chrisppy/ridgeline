@@ -39,10 +39,10 @@ in
       imports = [ inputs.linedrive.nixosModules.default ];
 
       sops.secrets = {
-        linedrive_omdb_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
-        linedrive_opensubtitles_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
-        makemkv_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
-        ntfy_alerts_token.sopsFile = sopsFile "alerts/ntfy.yaml";
+        linedrive_omdb_key.sopsFile = sopsFile "linedrive.yaml";
+        linedrive_opensubtitles_key.sopsFile = sopsFile "linedrive.yaml";
+        makemkv_key.sopsFile = sopsFile "linedrive.yaml";
+        ntfy_alerts_token.sopsFile = sopsFile "ntfy-alerts.yaml";
       };
 
       services.linedrive = {

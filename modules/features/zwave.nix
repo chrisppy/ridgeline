@@ -27,10 +27,10 @@ in
       ];
       sops = {
         secrets = {
-          zwave-s0-legacy.sopsFile = sopsFile "sideling/zwave.yaml";
-          zwave-s2-unauthenticated.sopsFile = sopsFile "sideling/zwave.yaml";
-          zwave-s2-authenticated.sopsFile = sopsFile "sideling/zwave.yaml";
-          zwave-s2-access-control.sopsFile = sopsFile "sideling/zwave.yaml";
+          zwave-s0-legacy.sopsFile = sopsFile "zwave.yaml";
+          zwave-s2-unauthenticated.sopsFile = sopsFile "zwave.yaml";
+          zwave-s2-authenticated.sopsFile = sopsFile "zwave.yaml";
+          zwave-s2-access-control.sopsFile = sopsFile "zwave.yaml";
         };
         templates.${cfgFile} = {
           mode = "0400";
