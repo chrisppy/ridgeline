@@ -41,7 +41,7 @@ in
       sops.secrets = {
         linedrive_omdb_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
         linedrive_opensubtitles_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
-        makemkv_key.sopsFile = sopsFile "blueridge/makemkv.yaml";
+        makemkv_key.sopsFile = sopsFile "blueridge/linedrive.yaml";
         ntfy_alerts_token.sopsFile = sopsFile "alerts/ntfy.yaml";
       };
 
