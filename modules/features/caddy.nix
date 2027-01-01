@@ -7,7 +7,19 @@ _: {
     {
       sops.secrets.cloudflare-api-token = { };
 
-      services.caddy.enable = true;
+      services.caddy = {
+        enable = true;
+        # Caddy's admin API has no login, and by default any program on the
+        # host can reach it on localhost:2019 and rewrite the sites. Reloads
+        # need it, so keep it on a socket only Caddy's own user can open.
+        globalConfig = ''
+          admin unix//run/caddy/admin.sock
+        '';
+      };
+      systemd.services.caddy.serviceConfig = {
+        RuntimeDirectory = "caddy";
+        RuntimeDirectoryMode = "0700";
+      };
 
       networking.firewall.allowedTCPPorts = [
         80
