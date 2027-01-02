@@ -38,5 +38,33 @@ in
         };
         caddy.virtualHosts = mkVHost name config.services.mealie.port;
       };
+
+      # It fetches recipe pages from the internet. DynamicUser already gives it
+      # a read-only system and a private /tmp; its data stays in
+      # /var/lib/private/mealie.
+      systemd.services.mealie.serviceConfig = {
+        CapabilityBoundingSet = "";
+        LockPersonality = true;
+        PrivateDevices = true;
+        ProtectClock = true;
+        ProtectControlGroups = true;
+        ProtectHome = true;
+        ProtectHostname = true;
+        ProtectKernelLogs = true;
+        ProtectKernelModules = true;
+        ProtectKernelTunables = true;
+        ProtectProc = "invisible";
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_NETLINK"
+          "AF_UNIX"
+        ];
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        SystemCallArchitectures = "native";
+        SystemCallErrorNumber = "EPERM";
+        SystemCallFilter = [ "@system-service" ];
+      };
     };
 }

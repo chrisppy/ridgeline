@@ -66,21 +66,54 @@ jobs:
                 nix build --print-build-logs --no-link ".#checks.$system.\"$check\""
               done
 
+  # Which hosts to build. All of them on master, as that is what the machines
+  # get. On a pull request, only those its files can change: one host's folder
+  # is only that host, and docs and workflows are none. The flake check above
+  # evaluates every host whatever this says.
+  scope:
+    name: pick hosts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      hosts: ${{ steps.pick.outputs.hosts }}
+    steps:
+      - name: Pick the hosts to build
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          all='["sideling","blueridge","smoky"]'
+          if [ -z "$PR" ]; then
+            hosts=$all
+          else
+            hosts=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+              --jq '.[] | .filename, (.previous_filename // empty)' \
+              | jq -Rnc --argjson all "$all" '
+                  [inputs
+                    | if test("^(README\\.md|LICENSE|justfile|\\.gitignore|\\.envrc|\\.sops\\.yaml|\\.github/.*)$") then empty
+                      elif test("^modules/hosts/[^/]+/") then split("/")[2]
+                      else $all[] end]
+                  | unique as $touched
+                  | $all | map(select(. as $host | $touched | index($host)))')
+          fi
+          echo "Building: $hosts"
+          echo "hosts=$hosts" >> "$GITHUB_OUTPUT"
+
   build:
     name: build ${{ matrix.host }}
+    needs: scope
+    if: needs.scope.outputs.hosts != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        host: [sideling, blueridge, smoky]
+        host: ${{ fromJSON(needs.scope.outputs.hosts) }}
 
     steps:
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.1
-        with:
-          tool-cache: true
-
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -97,9 +130,11 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           skipPush: ${{ github.event_name == 'pull_request' }}
 
+      # Carry on past a failure: whatever else was being built still gets to
+      # the cache (from master), rather than being built again next time.
       - name: Build ${{ matrix.host }}
         run: >-
-          nix build --print-build-logs --no-link
+          nix build --print-build-logs --no-link --keep-going
           .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel
 
   # Apart from the builds, so that nothing but this job, which runs no
@@ -107,8 +142,11 @@ jobs:
   promote:
     name: promote ${{ matrix.host }}
     needs: [check, build]
-    # One host failing to build doesn't hold up the others.
-    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name != 'pull_request' }}
+    # One host failing to build doesn't hold up the others. Only master is
+    # promoted: a run dispatched on another branch builds it but mustn't move
+    # tested-<host>, or autoupgrade would switch hosts to that branch.
+    # (workflow_run runs always check out master, so they pass this too.)
+    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

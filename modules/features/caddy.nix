@@ -6,7 +6,6 @@ in
   flake.modules.nixos.caddy =
     {
       config,
-      pkgs,
       ...
     }:
     {
@@ -14,10 +13,16 @@ in
 
       services.caddy = {
         enable = true;
-        package = pkgs.caddy.withPlugins {
-          plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
-          hash = "sha256-i43rOra4tvTQJzl9Zw+yQTLYwt37XxJWzsU9YG9Jev8=";
-        };
+        # Caddy's admin API has no login, and by default any program on the
+        # host can reach it on localhost:2019 and rewrite the sites. Reloads
+        # need it, so keep it on a socket only Caddy's own user can open.
+        globalConfig = ''
+          admin unix//run/caddy/admin.sock
+        '';
+      };
+      systemd.services.caddy.serviceConfig = {
+        RuntimeDirectory = "caddy";
+        RuntimeDirectoryMode = "0700";
       };
 
       networking.firewall.allowedTCPPorts = [
@@ -25,8 +30,7 @@ in
         443
       ];
 
-      systemd.services.caddy.serviceConfig.EnvironmentFile = [
-        config.sops.secrets.cloudflare-api-token.path
-      ];
+      # The certificate itself is in acme.nix.
+      security.acme.defaults.environmentFile = config.sops.secrets.cloudflare-api-token.path;
     };
 }

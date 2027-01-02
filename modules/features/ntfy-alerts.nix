@@ -232,6 +232,7 @@ in
               serviceConfig.Type = "oneshot";
               path = [
                 pkgs.coreutils
+                pkgs.gnugrep
                 pkgs.openssl
               ];
               script = ''
@@ -241,6 +242,9 @@ in
                     | openssl x509 2>/dev/null || true)
                   if [ -z "$cert" ]; then
                     msg+="$d: no certificate served"$'\n'
+                  elif printf '%s\n' "$cert" | openssl x509 -noout -issuer | grep -qi minica; then
+                    # What NixOS puts in place until the real one arrives.
+                    msg+="$d: still on a self-signed certificate"$'\n'
                   elif ! printf '%s\n' "$cert" | openssl x509 -noout -checkend ${toString (certDays * 86400)} >/dev/null; then
                     end=$(printf '%s\n' "$cert" | openssl x509 -noout -enddate | cut -d= -f2)
                     msg+="$d: expires $end"$'\n'

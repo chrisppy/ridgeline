@@ -48,9 +48,9 @@
     "type": "github",
     "owner": "chrisppy",
     "repo": "constructcraft-flake",
-    "rev": "ec997f1972651fc062e65ea0f5c7dc9a1abe0d1d",
-    "narHash": "sha256-JY3ss6zLT9kvw6u7i4w+xaC0CHfzjW0ZBuE5rQBRymo=",
-    "lastModified": 1798704826,
+    "rev": "fd687367ca0bce2f816e8548d425cfec4caf4bf0",
+    "narHash": "sha256-DxPR85AdEG+3oMMVQ4X68ciWkasBm1qsXR5aGh0P39M=",
+    "lastModified": 1798832930,
     "public": true
   },
   "devfmt": {
@@ -205,9 +205,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "twinight",
-    "rev": "8f27597a02c9bbdfe9e524980f724fecf0f47799",
-    "narHash": "sha256-p3HKwHvlMGKono3FNusPhByrhthnglXilXFOaLC3GvM=",
-    "lastModified": 1798703518,
+    "rev": "e0a916b8d083eb35057d03c7166eba86a6a21167",
+    "narHash": "sha256-xEv0hvsURcDjhzucVtcIns7/oj7cohuZufasF8swJGA=",
+    "lastModified": 1798829628,
     "public": true
   }
 }

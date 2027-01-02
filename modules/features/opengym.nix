@@ -1,6 +1,6 @@
 { config, inputs, ... }:
 let
-  inherit (config.flake.lib) caddyTls mkDomain;
+  inherit (config.flake.lib) certName mkDomain;
   domain = mkDomain "gym";
 in
 {
@@ -113,26 +113,28 @@ in
 
       # The module serves no HTTP itself: the built app and its exercise media
       # are a store path, and /api goes to the API. One origin, for passkeys.
-      services.caddy.virtualHosts.${domain}.extraConfig = ''
-        ${caddyTls}
-        encode zstd gzip
-        handle /api/* {
-          reverse_proxy 127.0.0.1:${toString cfg.apiPort}
-        }
-        # /mcp and /mcp/health.
-        handle /mcp* {
-          reverse_proxy 127.0.0.1:${toString mcpPort}
-        }
-        # The connector sign-in's OAuth discovery documents, answered by the API.
-        @oauth path_regexp ^/\.well-known/(oauth-authorization-server|oauth-protected-resource|openid-configuration)(/mcp)?$
-        handle @oauth {
-          reverse_proxy 127.0.0.1:${toString cfg.apiPort}
-        }
-        handle {
-          root * ${cfg.web.root}
-          try_files {path} /index.html
-          file_server
-        }
-      '';
+      services.caddy.virtualHosts.${domain} = {
+        useACMEHost = certName;
+        extraConfig = ''
+          encode zstd gzip
+          handle /api/* {
+            reverse_proxy 127.0.0.1:${toString cfg.apiPort}
+          }
+          # /mcp and /mcp/health.
+          handle /mcp* {
+            reverse_proxy 127.0.0.1:${toString mcpPort}
+          }
+          # The connector sign-in's OAuth discovery documents, answered by the API.
+          @oauth path_regexp ^/\.well-known/(oauth-authorization-server|oauth-protected-resource|openid-configuration)(/mcp)?$
+          handle @oauth {
+            reverse_proxy 127.0.0.1:${toString cfg.apiPort}
+          }
+          handle {
+            root * ${cfg.web.root}
+            try_files {path} /index.html
+            file_server
+          }
+        '';
+      };
     };
 }
