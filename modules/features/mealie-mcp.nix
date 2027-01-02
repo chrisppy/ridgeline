@@ -1,6 +1,6 @@
 { config, inputs, ... }:
 let
-  inherit (config.flake.lib) mkDomain mkSecret;
+  inherit (config.flake.lib) mkDomain;
   domain = mkDomain "meals";
   port = 3120;
 in
@@ -49,9 +49,9 @@ in
         secrets = {
           # From Mealie: Profile -> Manage API Tokens. It can do whatever that
           # user can.
-          mealie_mcp_api_token = mkSecret "mealie" "mcp_api_token";
+          mealie_mcp_api_token = { };
           # What MCP clients send, checked by Caddy: `openssl rand -hex 32`.
-          mealie_mcp_client_token = mkSecret "mealie" "mcp_client_token";
+          mealie_mcp_client_token = { };
         };
         templates = {
           "mealie-mcp-env" = {

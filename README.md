@@ -25,11 +25,10 @@ sudo ridgeline-install --key /path/to/smoky-keys.txt smoky
 ```
 
 It shows the disks in the host's disko layout and wipes them once you type the
-host's name, then copies that host's own sops age key to
-`/var/lib/sops-nix/key.txt`, readable only by root (under `/persist` on a host
-with an ephemeral root), runs `nixos-install` and clones this repo into
-`~/code/ridgeline`. Without the key the secrets don't decrypt, the login
-password included. With no arguments it asks for the host and the key.
+host's name, then runs `nixos-install`, copies the host's own sops age key to
+`~/.config/sops/age/keys.txt` (without it the secrets don't decrypt) and clones
+this repo into `~/code/ridgeline`. With no arguments it asks for the host and
+the key.
 
 A new machine needs its host first:
 
@@ -46,7 +45,7 @@ modules/
   hosts/      one folder per host: host.nix, imports.nix, disks, network, facter.json
   features/   everything a host can import, one file (or folder) per feature
   meta/       the flake's own plumbing: configurations, owner, lib, devshell
-secrets/      sops-nix encrypted secrets, one file per service (.sops.yaml says who can open it)
+secrets/      sops-nix encrypted secrets; .sops.yaml says which host opens which file
 ```
 
 Every `.nix` file under `modules/` is imported (flake-parts, via devfmt's

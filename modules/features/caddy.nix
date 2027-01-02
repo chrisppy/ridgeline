@@ -1,15 +1,11 @@
-{ config, ... }:
-let
-  inherit (config.flake.lib) mkSecret;
-in
-{
+_: {
   flake.modules.nixos.caddy =
     {
       config,
       ...
     }:
     {
-      sops.secrets.cloudflare-api-token = mkSecret "caddy" "cloudflare-api-token";
+      sops.secrets.cloudflare-api-token = { };
 
       services.caddy = {
         enable = true;

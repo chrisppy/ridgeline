@@ -1,7 +1,6 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   inherit (config.flake.meta) owner;
-  inherit (config.flake.lib) mkSecret;
 in
 {
   flake = {
@@ -19,7 +18,10 @@ in
           # switch, so `passwd` can't drift from the config. The hash is a
           # sops secret, decrypted before users are set up. (The ISO, which
           # has no sops key, opts out in modules/hosts/iso/host.nix.)
-          sops.secrets.user_password_hash = mkSecret "user" "password_hash" // {
+          # Its own file, as it's the only secret smoky can open (.sops.yaml).
+          sops.secrets.user_password_hash = {
+            sopsFile = inputs.self + "/secrets/user.yaml";
+            key = "password_hash";
             neededForUsers = true;
           };
           users.mutableUsers = false;

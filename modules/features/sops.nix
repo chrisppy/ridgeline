@@ -1,29 +1,39 @@
-{ inputs, ... }:
+{
+  config,
+  inputs,
+  ...
+}:
+let
+  inherit (config.flake.meta.owner) username;
+  defaultSopsFile = inputs.self + "/secrets/secrets.yaml";
+  keyFile = "/home/${username}/.config/sops/age/keys.txt";
+in
 {
   flake.modules = {
     nixos.base =
-      { config, pkgs, ... }:
+      { pkgs, ... }:
       {
         imports = [ inputs.sops-nix.nixosModules.sops ];
 
         environment.systemPackages = with pkgs; [
           age
           age-plugin-yubikey
-          (sops.withAgePlugins (p: [ p.age-plugin-yubikey ]))
+          # The YubiKey's recipient is an age1tag1 one, for which sops looks
+          # for a plugin of this name.
+          (runCommand "age-plugin-tag" { } ''
+            mkdir -p $out/bin
+            ln -s ${age-plugin-yubikey}/bin/age-plugin-yubikey $out/bin/age-plugin-tag
+          '')
+          sops
           ssh-to-age
         ];
 
-        # Each secret names its own file (flake.lib.mkSecret); there is no
-        # default, so one that doesn't fails to evaluate.
-        #
-        # The host's key is root-only, so programs running as the owner can't
-        # read it. It has to be on a filesystem mounted before activation: on
-        # an ephemeral root that's /persist, as /var/lib starts out empty.
-        sops.age.keyFile =
-          if config.fileSystems ? "/persist" then
-            "/persist/var/lib/sops-nix/key.txt"
-          else
-            "/var/lib/sops-nix/key.txt";
+        sops = {
+          inherit defaultSopsFile;
+          age = {
+            inherit keyFile;
+          };
+        };
       };
   };
 }

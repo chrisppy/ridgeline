@@ -5,7 +5,7 @@
 { config, inputs, ... }:
 let
   owner = config.flake.meta.owner.username;
-  inherit (config.flake.lib) mkDomain mkSecret;
+  inherit (config.flake.lib) mkDomain;
 in
 {
   flake.modules.nixos.linedrive =
@@ -39,10 +39,10 @@ in
       imports = [ inputs.linedrive.nixosModules.default ];
 
       sops.secrets = {
-        linedrive_omdb_key = mkSecret "linedrive" "omdb_key";
-        linedrive_opensubtitles_key = mkSecret "linedrive" "opensubtitles_key";
-        makemkv_key = mkSecret "linedrive" "makemkv_key";
-        ntfy_alerts_token = mkSecret "ntfy-alerts" "token";
+        linedrive_omdb_key = { };
+        linedrive_opensubtitles_key = { };
+        makemkv_key = { };
+        ntfy_alerts_token = { };
       };
 
       services.linedrive = {

@@ -1,7 +1,6 @@
 { config, ... }:
 let
   inherit (config.flake.meta.owner) username;
-  inherit (config.flake.lib) mkSecret;
 in
 {
   flake.modules.nixos.zwave =
@@ -27,10 +26,10 @@ in
       ];
       sops = {
         secrets = {
-          zwave-s0-legacy = mkSecret "zwave" "s0-legacy";
-          zwave-s2-unauthenticated = mkSecret "zwave" "s2-unauthenticated";
-          zwave-s2-authenticated = mkSecret "zwave" "s2-authenticated";
-          zwave-s2-access-control = mkSecret "zwave" "s2-access-control";
+          zwave-s0-legacy = { };
+          zwave-s2-unauthenticated = { };
+          zwave-s2-authenticated = { };
+          zwave-s2-access-control = { };
         };
         templates.${cfgFile} = {
           mode = "0400";
