@@ -79,6 +79,12 @@ url    = "github:djwmarcx/better-mealie-mcp"
 frozen = true
 url    = "git+https://codeberg.org/BANanaD3V/niri-nix"
 
+# A prebuilt nix-index database, for command-not-found and comma
+# (modules/features/nix-index.nix), so no host builds the index itself.
+[inputs.nix-index-database]
+follows = { nixpkgs = "nixpkgs" }
+url     = "github:nix-community/nix-index-database"
+
 # Programs configured by wrapping them (kitty, fish, starship), instead of
 # Home Manager writing their config files.
 [inputs.nix-wrapper-modules]
