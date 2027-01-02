@@ -1,4 +1,5 @@
-# Every input is a tack pin (.tack/pins.toml); every host has tack installed
+# Every input is a tack pin (.tack/pins.toml); every host has tack installed.
+# nh runs the rebuilds (it asks for sudo itself) and shows what changed.
 
 host := `hostname`
 
@@ -8,19 +9,19 @@ default:
 
 # Build and switch this host to the local checkout
 switch:
-    sudo nixos-rebuild switch --flake .#{{ host }}
+    nh os switch . --hostname {{ host }}
 
 # Build and activate on next boot
 boot:
-    sudo nixos-rebuild boot --flake .#{{ host }}
+    nh os boot . --hostname {{ host }}
 
 # Activate without adding a boot entry
 test:
-    sudo nixos-rebuild test --flake .#{{ host }}
+    nh os test . --hostname {{ host }}
 
 # Build a host without switching, e.g. `just build sideling`
 build target=host:
-    nixos-rebuild build --flake .#{{ target }}
+    nh os build . --hostname {{ target }}
 
 # Build the installer ISO into result/iso/
 iso:
