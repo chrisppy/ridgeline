@@ -7,7 +7,12 @@ in
   # GIT_CONFIG_GLOBAL points everything else that reads git's config (Helix's
   # gitoxide, libgit2 tools) at the same file.
   flake.modules.nixos.pc =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       git = config.wrappers.git;
     in
@@ -29,7 +34,20 @@ in
           core = {
             editor = "hx";
             excludesFile = "${pkgs.writeText "gitignore" "tags\n"}";
+            pager = lib.getExe pkgs.delta;
           };
+          # delta pages diffs (git diff, log -p, show, add -p): side by side,
+          # with line numbers and word-level changes, highlighted with
+          # twinight's bat theme from bat's cache (BAT_CACHE_PATH,
+          # modules/features/bat.nix). n and N jump between files.
+          delta = {
+            navigate = true;
+            line-numbers = true;
+            side-by-side = true;
+            syntax-theme = "base24";
+          };
+          interactive.diffFilter = "${lib.getExe pkgs.delta} --color-only";
+          merge.conflictStyle = "zdiff3";
           init.defaultBranch = "master";
           pull.rebase = true;
           push = {
