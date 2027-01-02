@@ -63,6 +63,10 @@ in
         programs.bash.interactiveShellInit = lib.mkAfter ''
           if [[ -n ''${BRUSH_VERSION:-} ]]; then
             ${aliases}
+            # Typing `bash` starts brush too. Only at the prompt: scripts,
+            # `#!/usr/bin/env bash` and anything else that runs bash still
+            # get the real one. `command bash` skips the alias.
+            alias bash=brush
             # Pull all git repos in subdirectories.
             gpa() {
               local d
