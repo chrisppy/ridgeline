@@ -34,6 +34,12 @@
             inherit (fonts.monospace) name;
             size = fonts.sizes.terminal;
           };
+          # 50,000 lines in the window, plus up to 64 MB more that only the
+          # pager shows: Ctrl+Shift+H opens all of it in less, searchable.
+          settings = {
+            scrollback_lines = 50000;
+            scrollback_pager_history_size = 64;
+          };
         };
       };
   };
