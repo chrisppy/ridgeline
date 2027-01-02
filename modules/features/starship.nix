@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   # A wrapped starship with its starship.toml in the store, colored from
-  # twinight. fish starts it (modules/features/fish.nix).
+  # twinight. fish and brush start it (modules/features/fish.nix, brush.nix).
   flake.modules.nixos.base =
     { config, lib, ... }:
     {
