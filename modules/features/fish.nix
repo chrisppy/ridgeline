@@ -1,12 +1,11 @@
-{ config, inputs, ... }:
-let
-  inherit (config.flake.meta.owner) username;
-in
+{ inputs, ... }:
 {
-  # A wrapped fish as everyone's shell, colored from twinight. It still
-  # reads /etc/fish (NixOS's environment and completions), and starts
-  # starship and defines yazi's `y`. Other features add their aliases with
-  # wrappers.fish.shellAliases (bat, eza, grep).
+  # A wrapped fish, colored from twinight. Installed everywhere, but bash is
+  # the login shell for now (modules/features/bash.nix); `fish` starts it.
+  # It still reads /etc/fish: NixOS's environment, completions and the
+  # aliases every shell shares (environment.shellAliases,
+  # modules/features/aliases.nix). This file starts starship and defines
+  # yazi's `y`.
   flake.modules.nixos.base =
     {
       config,
@@ -27,40 +26,12 @@ in
         # Keep reading /etc/fish: NixOS's PATH, environment and completions.
         flags."--no-config" = false;
 
-        shellAliases = {
-          open = lib.getExe' pkgs.xdg-utils "xdg-open";
-          ns = lib.getExe pkgs.nix-search-cli;
-          "nf." = "nix fmt .";
-
-          h = "history";
-          c = "clear";
-
-          # Git
-          gs = "git status";
-          ga = "git add";
-          "ga." = "git add .";
-          gch = "git checkout";
-          gchb = "git checkout -b";
-          gc = "git commit -s";
-          gcm = "git commit -sm";
-          gca = "git commit -sam";
-          gb = "git branch";
-          gp = "git push";
-          gpl = "git pull";
-        };
-
         plugins = with pkgs.fishPlugins; [
           autopair
           done
         ];
 
         configFile.content = ''
-          function gpa --description "Pull all git repos in subdirectories"
-            for d in */
-              git -C $d pull
-            end
-          end
-
           # yazi, changing to the directory it was left in.
           function y
             set -l tmp (mktemp -t "yazi-cwd.XXXXX")
@@ -86,6 +57,5 @@ in
         enable = true;
         package = config.wrappers.fish.wrapper;
       };
-      users.users.${username}.shell = config.programs.fish.package;
     };
 }

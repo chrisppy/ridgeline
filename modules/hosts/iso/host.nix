@@ -30,7 +30,7 @@ in
 
       nixpkgs.hostPlatform = "x86_64-linux";
 
-      # Log in as the owner (fish, sudo-rs without a password) rather than
+      # Log in as the owner (bash, sudo-rs without a password) rather than
       # the installer's `nixos` user.
       services.getty.autologinUser = lib.mkForce username;
 

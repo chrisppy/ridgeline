@@ -32,7 +32,7 @@
         };
       };
 
-      wrappers.fish.shellAliases = {
+      environment.shellAliases = {
         cat = "bat --paging=never";
         less = "bat --paging=always";
         more = "bat --paging=always";

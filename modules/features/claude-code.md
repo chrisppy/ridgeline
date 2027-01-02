@@ -2,7 +2,7 @@
 
 ## Shell
 
-- My shell is fish: give fish syntax (`set -x`, `(cmd)`, no `export` or `$(...)`).
+- My shell is bash (fish and brush are installed too): give bash syntax.
 - `grep` is aliased to ripgrep (`rg`); write `rg` commands, or `command grep`
   for real grep.
 

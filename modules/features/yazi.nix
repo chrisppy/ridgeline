@@ -1,7 +1,8 @@
 { inputs, ... }:
 {
   # A wrapped yazi with its config, plugins and base24 theme in the store.
-  # fish's `y` function (modules/features/fish.nix) runs it.
+  # The `y` function in fish and bash (modules/features/fish.nix, bash.nix)
+  # runs it.
   flake.modules.nixos.base =
     { config, pkgs, ... }:
     {
