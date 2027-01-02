@@ -93,6 +93,11 @@ in
         '';
       };
 
-    pc.users.users.${username}.shell = "/run/current-system/sw/bin/brush";
+    # Over fish's (modules/features/fish.nix), which every host sets.
+    pc =
+      { lib, ... }:
+      {
+        users.users.${username}.shell = lib.mkForce "/run/current-system/sw/bin/brush";
+      };
   };
 }

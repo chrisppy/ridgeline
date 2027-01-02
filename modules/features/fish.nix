@@ -89,6 +89,6 @@ in
       };
       # The login shell unless a host picks another (brush on the pc hosts,
       # modules/features/brush.nix).
-      users.users.${username}.shell = lib.mkDefault config.programs.fish.package;
+      users.users.${username}.shell = config.programs.fish.package;
     };
 }
