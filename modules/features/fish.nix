@@ -1,10 +1,7 @@
-{ config, inputs, ... }:
-let
-  inherit (config.flake.meta.owner) username;
-in
+{ inputs, ... }:
 {
-  # A wrapped fish, colored from twinight: the login shell on sideling and
-  # the ISO, and installed everywhere. It still
+  # A wrapped fish, colored from twinight. Installed everywhere, but bash is
+  # the login shell for now (modules/features/bash.nix); `fish` starts it. It still
   # reads /etc/fish (NixOS's environment and completions), and starts
   # starship and defines yazi's `y`. Other features add their aliases with
   # wrappers.fish.shellAliases (bat, eza, grep).
@@ -87,8 +84,5 @@ in
         enable = true;
         package = config.wrappers.fish.wrapper;
       };
-      # The login shell unless a host picks another (brush on the pc hosts,
-      # modules/features/brush.nix).
-      users.users.${username}.shell = config.programs.fish.package;
     };
 }

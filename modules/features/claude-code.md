@@ -2,7 +2,7 @@
 
 ## Shell
 
-- My shell is brush, which is Bash-compatible: give bash syntax. fish is still installed, and is the shell on sideling.
+- My shell is bash (fish and brush are installed too): give bash syntax.
 - `grep` is aliased to ripgrep (`rg`); write `rg` commands, or `command grep`
   for real grep.
 

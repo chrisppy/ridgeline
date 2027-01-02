@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  # A wrapped ripgrep with base24 colors, standing in for grep in fish and brush.
+  # A wrapped ripgrep with base24 colors, standing in for grep in fish and bash.
   # RIPGREP_CONFIG_PATH points every rg at the same config, so ripgrep-all
   # (which runs nixpkgs' rg) gets the colors too.
   flake.modules.nixos.base =
