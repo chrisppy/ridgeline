@@ -5,7 +5,7 @@ in
 {
   # `ridgeline-install HOST`: installs a host from the ISO in one go. It
   # partitions and mounts the host's disko layout, runs nixos-install, puts
-  # the owner's sops age key in place (secrets fail to decrypt without it)
+  # the host's sops age key in place (secrets fail to decrypt without it)
   # and clones ridgeline into ~/code/ridgeline. Only for hosts with a disko
   # layout; a new machine needs its modules/hosts/<name>/ committed first
   # (see the README).
@@ -31,8 +31,8 @@ in
             Wipes HOST's disks (from its disko layout), installs HOST from
             ridgeline, copies the sops age key in and clones the repo.
 
-              --key FILE  the age key (~/.config/sops/age/keys.txt on another
-                          host); asked for when not given
+              --key FILE  HOST's own age key (each host has a different one, see
+                          .sops.yaml); asked for when not given
               --yes       don't ask before wiping the disks
               HOST        asked for when not given
 

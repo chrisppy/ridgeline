@@ -1,24 +1,42 @@
-# Create ssh key
-# ssh-keygen -t ed25519 -C "your_email@example.com"
+# Who can open which secrets:
+#   secrets/user.yaml     every host: the login password
+#   secrets/secrets.yaml  blueridge and sideling: everything else
+# So smoky, a laptop that could be lost, never holds a key to the rest.
 #
-# Make a user key
-# mkdir -p ~/.config/sops/age
-# ssh-to-age -private-key -i ~/.ssh/id_ed25519 > ~/.config/sops/age/keys.txt
+# Each host has its own age key in ~/.config/sops/age/keys.txt. A new one:
+#   age-keygen -o <host>-keys.txt
 #
-# Display the user public key:
-# age-keygen -y ~/.config/sops/age/keys.txt
+# Personal keys, on both files, in case the hosts' keys are gone:
+#   chris         a YubiKey (`age-plugin-yubikey`, slot 1). To use it, touch it
+#                 when it blinks:
+#                   age-plugin-yubikey --identity --slot 1 > yubikey.txt
+#                   SOPS_AGE_KEY_FILE=yubikey.txt sops secrets/secrets.yaml
+#   chris_backup  an ordinary age key, kept only in Bitwarden.
 #
-# Add secrets
-# sops secrets/secrets.yaml
+# Edit secrets:
+#   sops secrets/secrets.yaml
 #
-# Rekey secrets.yaml after editing recipients in .sops.yaml:
-# sops updatekeys secrets/secrets.yaml
+# After changing the keys below, for each file:
+#   sops updatekeys secrets/secrets.yaml
 keys:
+  - &chris age1tag1qtp2kldxknqxnxx0etvg2u6ynsr0cgzcm6nwsk49hcwxnm87z25f6yv4hal
+  - &chris_backup REPLACE-WITH-BACKUP-PUBLIC-KEY
+  - &smoky REPLACE-WITH-SMOKY-PUBLIC-KEY
   - &blueridge age1hfxd5d50s5c4sle9p93m6f86eh8lk7h3g2yxvd20thpf8kq4qgnsux86dw
   - &sideling age1vfatm4a0tdvl063tqgsj55dhuqcnjfmvcd8aa5mfrs3hfpsexu7qg95yak
 creation_rules:
-  - path_regex: secrets/secrets.yaml$
+  - path_regex: secrets/user\.yaml$
     key_groups:
       - age:
+          - *chris
+          - *chris_backup
+          - *smoky
+          - *blueridge
+          - *sideling
+  - path_regex: secrets/secrets\.yaml$
+    key_groups:
+      - age:
+          - *chris
+          - *chris_backup
           - *blueridge
           - *sideling

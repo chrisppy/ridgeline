@@ -21,11 +21,11 @@ ZFS, bcachefs, disko, nixos-facter and tack, and carries this checkout at
 To reinstall a host, boot the ISO and run:
 
 ```sh
-sudo ridgeline-install --key /path/to/keys.txt smoky
+sudo ridgeline-install --key /path/to/smoky-keys.txt smoky
 ```
 
 It shows the disks in the host's disko layout and wipes them once you type the
-host's name, then runs `nixos-install`, copies the sops age key to
+host's name, then runs `nixos-install`, copies the host's own sops age key to
 `~/.config/sops/age/keys.txt` (without it the secrets don't decrypt) and clones
 this repo into `~/code/ridgeline`. With no arguments it asks for the host and
 the key.
@@ -45,7 +45,7 @@ modules/
   hosts/      one folder per host: host.nix, imports.nix, disks, network, facter.json
   features/   everything a host can import, one file (or folder) per feature
   meta/       the flake's own plumbing: configurations, owner, lib, devshell
-secrets/      sops-nix encrypted secrets
+secrets/      sops-nix encrypted secrets; .sops.yaml says which host opens which file
 ```
 
 Every `.nix` file under `modules/` is imported (flake-parts, via devfmt's
