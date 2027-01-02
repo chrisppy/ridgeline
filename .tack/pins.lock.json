@@ -40,27 +40,27 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "a01cd2aea6daf97137245cfbcd8b480020ba4b8f",
-    "narHash": "sha256-GwfbRNWIv/ubJ5wSPDdoQeDdHEGNSUYx3GrpLKg3/98=",
-    "lastModified": 1798834843,
+    "rev": "9a3aebc040038d42240f54bd3e7a0f102d729a4d",
+    "narHash": "sha256-G4+G85ieA2YTPk8Ps/oyKjOHnCVWRoPq74raxm3+c1k=",
+    "lastModified": 1798877361,
     "public": true
   },
   "constructcraft-flake": {
     "type": "github",
     "owner": "chrisppy",
     "repo": "constructcraft-flake",
-    "rev": "fd687367ca0bce2f816e8548d425cfec4caf4bf0",
-    "narHash": "sha256-DxPR85AdEG+3oMMVQ4X68ciWkasBm1qsXR5aGh0P39M=",
-    "lastModified": 1798832930,
+    "rev": "2c30172aadf5abddfa483db07c28edca3b657800",
+    "narHash": "sha256-UIvRkeoZ7XtkcgQGPfvtI7TypoSSKv6Nf6uy1QQKg6k=",
+    "lastModified": 1798876837,
     "public": true
   },
   "devfmt": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "e2e9fe2be3a5db602d21a3b7a638fe6a79b40121",
-    "narHash": "sha256-uiSrO+tkixDleyWY5QVItKN+iKkTsqH3X7UKvJ72lOM=",
-    "lastModified": 1798820674,
+    "rev": "82d4d1f45053363699004b1b223ac8d8c2e2ebbd",
+    "narHash": "sha256-7Gpfqfhr1qBWMIwpMPj7eC/zG4TdN6mgW9YQAgk/wgg=",
+    "lastModified": 1798869288,
     "public": true
   },
   "disko": {
@@ -76,9 +76,9 @@
     "type": "github",
     "owner": "chrisppy",
     "repo": "freecad-flake",
-    "rev": "153d7674933300007495516d8b5f9373c0d7e243",
-    "narHash": "sha256-ZlAKXxP2zxdSAMaThP2DnJ4NDOxbiZN3kmbxP5SDT/k=",
-    "lastModified": 1798819555,
+    "rev": "21d03c217d23d1e821add1d24d712f7b2c65ea91",
+    "narHash": "sha256-CpcPJOZ60dzdctAHAlEtSpJF5+i7EWM6KCvxfuBkCRE=",
+    "lastModified": 1798877954,
     "public": true
   },
   "hauspanel": {
@@ -100,9 +100,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "linedrive",
-    "rev": "3006b05193eb1350024d31771192c80593fc4578",
-    "narHash": "sha256-HQzZfzMXKC/wq5z1gc5m8/0KmP+QW8p5E5UBDkdy8rc=",
-    "lastModified": 1798819646,
+    "rev": "b6831a3ed245921b2995d9b7d943a3a7e3ccedfa",
+    "narHash": "sha256-9SilV5lpwTKUYOjQJJ5awGEDGAgv6id+xqlJc/2lsOM=",
+    "lastModified": 1798876863,
     "public": true
   },
   "niri-nix": {
@@ -168,27 +168,27 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "plate-by-plate",
-    "rev": "f5d6a5a0e05597128788e2ecdb4aeb9bf6afc340",
-    "narHash": "sha256-UnwcBlw/INA9ZbBHdIeDdsZ20AcqmI2HG8rBGUCuaOE=",
-    "lastModified": 1798819638,
+    "rev": "3cdcfc66f78934930f78ff007f9dd0db0c49542e",
+    "narHash": "sha256-0hE86O83eQv43etjlnTOOT4fmszlYBd21eZIUZI9k7o=",
+    "lastModified": 1798876798,
     "public": true
   },
   "pressbox": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "pressbox",
-    "rev": "2ecd7370f9edec3c710bea8ded7d1e436ca716e6",
-    "narHash": "sha256-tSjdeN+WlrNPI+D5OWoWghAps8llkN/26j/FfuSlwmU=",
-    "lastModified": 1798834850,
+    "rev": "3c4a8e1717d3f085afc33d05c6c21b3a1ca49b29",
+    "narHash": "sha256-pDJ0iIdjY5jO3q0u3njrh3yPh2EpLCPHwTfKN1Z6zEk=",
+    "lastModified": 1798876653,
     "public": true
   },
   "rebar": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "rebar",
-    "rev": "c1e81dfab5557950af3d4fea5cef855f7a314309",
-    "narHash": "sha256-Mp43nXjrFQhBRALjlElJ/kORIJuCs16VGzeHJUR4CHM=",
-    "lastModified": 1798819596,
+    "rev": "29f9038a7218cf56ac0d0be4593de8918e71659b",
+    "narHash": "sha256-aEAdM8jGdK89iyjXdbfgKhrTZg7bBapZd5qpUZuSgcM=",
+    "lastModified": 1798862338,
     "public": true
   },
   "sops-nix": {
@@ -215,9 +215,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "twinight",
-    "rev": "087acedb58b866267d45aef0b3097966bc0f49f7",
-    "narHash": "sha256-bc33o/wnfb/e9s9a0DejMotVEKHN5Ks975kijWgQtTA=",
-    "lastModified": 1798834810,
+    "rev": "402123579e75f3b487d9095b589f8a16ed69c785",
+    "narHash": "sha256-fcd6XTCpt7rMyZwL36lhzIB4tZZ2ezGMhUCxeojtiKI=",
+    "lastModified": 1798875753,
     "public": true
   }
 }
