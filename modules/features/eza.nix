@@ -13,7 +13,7 @@
         base24 = { inherit (config.base24) theme; };
       };
 
-      wrappers.fish.shellAliases = {
+      environment.shellAliases = {
         ls = "eza";
         ll = "eza -l";
         la = "eza -a";

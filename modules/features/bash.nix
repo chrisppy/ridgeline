@@ -13,8 +13,8 @@ _: {
   # - ble.sh gives bash fish's autosuggestions (→ or Ctrl+F to accept),
   #   syntax highlighting and completion menus. It's bash-only, so brush,
   #   which highlights on its own, skips it.
-  # - The aliases still live in wrappers.fish.shellAliases (so bat, eza and
-  #   grep's come along), plus `gpa`, yazi's `y` and starship.
+  # - The aliases come from environment.shellAliases, shared with fish
+  #   (modules/features/aliases.nix). This file adds yazi's `y` and starship.
   # - History is shared and kept long, with no duplicates. Typing a
   #   directory's name changes to it.
   flake.modules.nixos.base =
@@ -26,12 +26,6 @@ _: {
     }:
     let
       inherit (config.wrappers) starship;
-
-      aliases = lib.concatLines (
-        lib.mapAttrsToList (
-          name: value: "alias ${name}=${lib.escapeShellArg value}"
-        ) config.wrappers.fish.shellAliases
-      );
     in
     {
       programs.bash.interactiveShellInit = lib.mkMerge [
@@ -43,15 +37,6 @@ _: {
         '')
 
         ''
-          ${aliases}
-          # Pull all git repos in subdirectories.
-          gpa() {
-            local d
-            for d in */; do
-              git -C "$d" pull
-            done
-          }
-
           # yazi, changing to the directory it was left in.
           y() {
             local tmp cwd

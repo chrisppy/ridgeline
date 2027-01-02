@@ -19,6 +19,6 @@
         variables.RIPGREP_CONFIG_PATH = config.wrappers.ripgrep.constructFiles.renderedSettings.outPath;
       };
 
-      wrappers.fish.shellAliases.grep = "rg";
+      environment.shellAliases.grep = "rg";
     };
 }
